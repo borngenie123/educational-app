@@ -3,429 +3,454 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06142e">
-<title>Pequeños Genios V5.1</title>
+<title>Pequeños Genios V5.2</title>
 
 <style>
+
 *{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
 }
 
-body{
- margin:0;
- background:#06142e;
- color:#f1f6ff;
- font-family:Arial,sans-serif;
- min-height:100vh;
+html,body{
+margin:0;
+width:100%;
+min-height:100%;
+background:#06142e;
+color:#f1f6ff;
+font-family:Arial,sans-serif;
 }
 
 button,a{
- touch-action:manipulation;
-}
-
-button{
- font:inherit;
- font-weight:bold;
- cursor:pointer;
- color:white;
- background:#243b69;
- border:1px solid #5679af;
- border-radius:14px;
- padding:14px;
-}
-
-button:disabled{
- opacity:.45;
- cursor:default;
+touch-action:manipulation;
 }
 
 a{
- color:inherit;
- text-decoration:none;
+color:inherit;
+text-decoration:none;
+}
+
+button{
+font:inherit;
+font-weight:bold;
+cursor:pointer;
+color:white;
+background:#243b69;
+border:1px solid #5679af;
+border-radius:14px;
+padding:14px;
+}
+
+button:disabled{
+opacity:.45;
+cursor:default;
 }
 
 button:focus-visible,a:focus-visible{
- outline:3px solid #50eaff;
- outline-offset:2px;
+outline:3px solid #50eaff;
+outline-offset:2px;
 }
 
 header{
- background:linear-gradient(135deg,#122954,#352268);
- padding:20px;
- text-align:center;
- border-bottom:1px solid #45deff;
+background:linear-gradient(135deg,#122954,#352268);
+padding:20px;
+text-align:center;
+border-bottom:1px solid #45deff;
 }
 
 header h1{
- margin:0;
- color:#ffdc70;
- font-size:25px;
+margin:0;
+color:#ffdc70;
+font-size:25px;
 }
 
 header p{
- color:#5de6ff;
- margin:8px 0 0;
- font-size:12px;
+color:#5de6ff;
+margin:8px 0 0;
+font-size:12px;
 }
 
 main{
- max-width:850px;
- margin:auto;
- padding:15px 14px 110px;
+max-width:850px;
+margin:auto;
+padding:15px 14px 110px;
 }
 
 nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- background:#101f40;
- border-top:1px solid #3ce1ff;
- padding:10px 3px;
- padding-bottom:calc(10px + env(safe-area-inset-bottom));
- z-index:100;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+background:#101f40;
+border-top:1px solid #3ce1ff;
+padding:10px 3px;
+padding-bottom:calc(10px + env(safe-area-inset-bottom));
+z-index:100;
 }
 
 nav a{
- text-align:center;
- font-size:12px;
- font-weight:bold;
- padding:5px;
+text-align:center;
+font-size:12px;
+font-weight:bold;
+padding:5px;
 }
 
 nav span{
- display:block;
- font-size:23px;
- margin-bottom:5px;
+display:block;
+font-size:23px;
+margin-bottom:5px;
 }
 
-/* INTERFAZ ORIGINAL DE PIX */
+/* PORTADA FULL SCREEN */
+
+body.home-mode{
+width:100%;
+height:100vh;
+height:100dvh;
+overflow:hidden;
+overscroll-behavior:none;
+}
 
 body.home-mode header,
 body.home-mode nav{
- display:none;
+display:none;
 }
 
 body.home-mode main{
- padding:0;
- max-width:800px;
+position:fixed;
+inset:0;
+width:100%;
+height:100vh;
+height:100dvh;
+max-width:none;
+margin:0;
+padding:0;
+overflow:hidden;
 }
 
 body.practice-mode header{
- display:none;
+display:none;
 }
 
 .pix-interface{
- position:relative;
- isolation:isolate;
- width:100%;
- container-type:inline-size;
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+isolation:isolate;
+container-type:size;
+overflow:hidden;
 }
 
 .pix-art{
- display:block;
- width:100%;
- height:auto;
- pointer-events:none;
- user-select:none;
- -webkit-user-drag:none;
+position:absolute;
+inset:0;
+display:block;
+width:100%;
+height:100%;
+object-fit:fill;
+pointer-events:none;
+user-select:none;
+-webkit-user-drag:none;
 }
 
 .pix-link{
- display:block;
- position:absolute;
- z-index:20;
- background:transparent;
- border-radius:12px;
- pointer-events:auto;
- cursor:pointer;
+display:block;
+position:absolute;
+z-index:20;
+background:transparent;
+border-radius:12px;
+pointer-events:auto;
+cursor:pointer;
 }
 
 .pix-link:active{
- background:#ffffff25;
- box-shadow:0 0 18px #45eaff;
+background:#ffffff25;
+box-shadow:0 0 20px #45eaff;
 }
 
 .pix-link:focus-visible{
- outline:3px solid #ffffff;
- background:#ffffff15;
+outline:3px solid white;
 }
 
-/* PROGRESO DINÁMICO */
+/* PROGRESO REAL */
 
 .pix-progress{
- position:absolute;
- z-index:10;
- left:5.7%;
- top:70.7%;
- width:69%;
- height:12%;
- border-radius:10px;
- background:linear-gradient(135deg,#112b52,#151f55);
- padding:1.5% 2.5%;
- display:flex;
- flex-direction:column;
- justify-content:center;
- gap:1.2cqw;
- pointer-events:none;
+position:absolute;
+z-index:10;
+left:5.7%;
+top:70.7%;
+width:69%;
+height:12%;
+border-radius:10px;
+background:linear-gradient(135deg,#112b52,#151f55);
+padding:1% 2%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:1cqh;
+pointer-events:none;
 }
 
 .pix-progress-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- font-size:3.2cqw;
- font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:min(3.2cqw,3cqh);
+font-weight:bold;
 }
 
 .pix-percentage{
- color:#52f4ec;
+color:#52f4ec;
 }
 
 .pix-track{
- background:#293c74;
- border:1px solid #8b9dde;
- border-radius:20px;
- height:2.5cqw;
- overflow:hidden;
+background:#293c74;
+border:1px solid #8b9dde;
+border-radius:20px;
+height:min(2.5cqw,2cqh);
+overflow:hidden;
 }
 
 .pix-fill{
- height:100%;
- background:linear-gradient(90deg,#10dbb1,#a0ff91);
- border-radius:20px;
+height:100%;
+background:linear-gradient(90deg,#10dbb1,#a0ff91);
+border-radius:20px;
 }
 
 .pix-count{
- font-size:2.5cqw;
+font-size:min(2.5cqw,2.5cqh);
 }
 
 /* PANTALLAS EDUCATIVAS */
 
 .card{
- background:linear-gradient(145deg,#20345d,#101d3d);
- border:1px solid #3d6399;
- border-radius:20px;
- padding:18px;
- margin:12px 0;
- box-shadow:0 6px 20px #0004;
+background:linear-gradient(145deg,#20345d,#101d3d);
+border:1px solid #3d6399;
+border-radius:20px;
+padding:18px;
+margin:12px 0;
+box-shadow:0 6px 20px #0004;
 }
 
 .grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
 
 .subject{
- display:block;
- background:linear-gradient(135deg,#3949a1,#20235b);
- border:1px solid #6a8eff;
- border-radius:18px;
- text-align:center;
- padding:20px 8px;
- font-weight:bold;
- overflow-wrap:anywhere;
+display:block;
+background:linear-gradient(135deg,#3949a1,#20235b);
+border:1px solid #6a8eff;
+border-radius:18px;
+text-align:center;
+padding:20px 8px;
+font-weight:bold;
+overflow-wrap:anywhere;
 }
 
 .emoji{
- display:block;
- font-size:37px;
- margin-bottom:10px;
+display:block;
+font-size:37px;
+margin-bottom:10px;
 }
 
 .primary,.secondary{
- display:block;
- width:100%;
- margin-top:10px;
- text-align:center;
- border-radius:14px;
- padding:14px;
- font-weight:bold;
+display:block;
+width:100%;
+margin-top:10px;
+text-align:center;
+border-radius:14px;
+padding:14px;
+font-weight:bold;
 }
 
 .primary{
- background:linear-gradient(135deg,#0987c9,#6546d6);
- border:1px solid #65d5ff;
+background:linear-gradient(135deg,#0987c9,#6546d6);
+border:1px solid #65d5ff;
 }
 
 .secondary{
- background:#293e6b;
- border:1px solid #5474ad;
+background:#293e6b;
+border:1px solid #5474ad;
 }
 
 .back{
- display:inline-block;
- padding:10px 14px;
- background:#20365b;
- border-radius:12px;
+display:inline-block;
+padding:10px 14px;
+background:#20365b;
+border-radius:12px;
 }
 
 h2{
- color:#7aeaff;
- line-height:1.3;
+color:#7aeaff;
+line-height:1.3;
 }
 
 p,li{
- line-height:1.6;
- overflow-wrap:anywhere;
+line-height:1.6;
+overflow-wrap:anywhere;
 }
 
 small{
- display:block;
- margin:8px 0;
- color:#bbcae7;
+display:block;
+margin:8px 0;
+color:#bbcae7;
 }
 
 .track{
- height:12px;
- background:#09132a;
- border-radius:20px;
- overflow:hidden;
- margin:12px 0;
- border:1px solid #455b89;
+height:12px;
+background:#09132a;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+border:1px solid #455b89;
 }
 
 .fill{
- height:100%;
- border-radius:20px;
- background:linear-gradient(90deg,#15d4b4,#91ffac);
+height:100%;
+border-radius:20px;
+background:linear-gradient(90deg,#15d4b4,#91ffac);
 }
 
 .example{
- background:#091832;
- color:#ffda77;
- border:1px solid #4acbff;
- font-size:24px;
- text-align:center;
- padding:18px;
- border-radius:15px;
- overflow-wrap:anywhere;
+background:#091832;
+color:#ffda77;
+border:1px solid #4acbff;
+font-size:24px;
+text-align:center;
+padding:18px;
+border-radius:15px;
+overflow-wrap:anywhere;
 }
 
 .center{
- text-align:center;
+text-align:center;
 }
 
 .robot{
- font-size:52px;
- text-align:center;
+font-size:52px;
+text-align:center;
 }
 
 .practice-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
 }
 
 .practice-question{
- text-align:center;
- font-size:25px;
- overflow-wrap:anywhere;
+text-align:center;
+font-size:25px;
+overflow-wrap:anywhere;
 }
 
 .answer{
- width:100%;
- min-height:58px;
- overflow-wrap:anywhere;
+width:100%;
+min-height:58px;
+overflow-wrap:anywhere;
 }
 
 .answer:disabled{
- opacity:1;
+opacity:1;
 }
 
 .answer.correct{
- background:#176347;
- border-color:#65ffb2;
+background:#176347;
+border-color:#65ffb2;
 }
 
 .answer.wrong{
- background:#782c42;
- border-color:#ff8da9;
+background:#782c42;
+border-color:#ff8da9;
 }
 
 .feedback{
- padding:14px;
- margin-top:12px;
- border-radius:12px;
- line-height:1.5;
+padding:14px;
+margin-top:12px;
+border-radius:12px;
+line-height:1.5;
 }
 
 .feedback:empty{
- display:none;
+display:none;
 }
 
 .good{
- background:#153e32;
- color:#b2ffcf;
+background:#153e32;
+color:#b2ffcf;
 }
 
 .bad{
- background:#502538;
- color:#ffd0dc;
+background:#502538;
+color:#ffd0dc;
 }
 
 details{
- margin-top:16px;
- background:#101b34;
- padding:13px;
- border-radius:12px;
+margin-top:16px;
+background:#101b34;
+padding:13px;
+border-radius:12px;
 }
 
 summary{
- cursor:pointer;
- color:#86eaff;
- font-weight:bold;
+cursor:pointer;
+color:#86eaff;
+font-weight:bold;
 }
 
 .result{
- font-size:52px;
- font-weight:bold;
- color:#ffdc70;
+font-size:52px;
+font-weight:bold;
+color:#ffdc70;
 }
 
 @media(max-width:380px){
- .card{padding:13px}
- .practice-question{font-size:21px}
+.card{padding:13px}
+.practice-question{font-size:21px}
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
- <h1 id="brand">Pequeños Genios V5.1</h1>
- <p id="subtitle">APRENDE · PRACTICA · DOMINA</p>
+<h1 id="brand">Pequeños Genios V5.2</h1>
+<p id="subtitle">APRENDE · PRACTICA · DOMINA</p>
 </header>
 
 <main id="app"></main>
+
 <nav id="nav"></nav>
 
 <script src="curriculum.js"></script>
 <script src="algebra.js"></script>
 
 <script>
+
 "use strict";
 
 const app=document.getElementById("app");
 
 function load(key,fallback){
- try{
-  return JSON.parse(localStorage.getItem(key))??fallback;
- }catch(e){
-  return fallback;
- }
+try{
+return JSON.parse(localStorage.getItem(key))??fallback;
+}catch(e){
+return fallback;
+}
 }
 
 function save(key,value){
- try{
-  localStorage.setItem(key,JSON.stringify(value));
- }catch(e){}
+try{
+localStorage.setItem(key,JSON.stringify(value));
+}catch(e){}
 }
 
 let lang=load("edu05-language","es");
@@ -445,1029 +470,1067 @@ let answered=false;
 const t=(es,en)=>lang==="es"?es:en;
 
 function tr(value){
- if(value==null)return "";
- if(typeof value==="object"){
-  return value[lang]??value.es??"";
- }
- return String(value);
+if(value==null)return "";
+if(typeof value==="object"){
+return value[lang]??value.es??"";
+}
+return String(value);
 }
 
 function esc(value){
- return String(value??"")
- .replace(/&/g,"&amp;")
- .replace(/</g,"&lt;")
- .replace(/>/g,"&gt;")
- .replace(/"/g,"&quot;")
- .replace(/'/g,"&#39;");
+return String(value??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#39;");
 }
 
 function lessons(){
- return window.EDU_ALGEBRA_LESSONS??[];
+return window.EDU_ALGEBRA_LESSONS??[];
 }
 
 function threshold(){
- return window.EDU_SETTINGS?.masteryThreshold??90;
+return window.EDU_SETTINGS?.masteryThreshold??90;
 }
 
 function mastered(item){
- return Number(records[item.id]??0)>=threshold();
+return Number(records[item.id]??0)>=threshold();
 }
 
 function courseLessons(id,level){
- return lessons()
- .filter(l=>l.course===id&&
- (level===undefined||l.level===level))
- .sort((a,b)=>a.order-b.order);
+return lessons().filter(l=>
+l.course===id&&
+(level===undefined||l.level===level)
+).sort((a,b)=>a.order-b.order);
 }
 
 function unlocked(id,level){
- for(let n=1;n<level;n++){
-  const list=courseLessons(id,n);
-  if(!list.length||!list.every(mastered))return false;
- }
- return true;
+for(let n=1;n<level;n++){
+const list=courseLessons(id,n);
+if(!list.length||!list.every(mastered))return false;
+}
+return true;
 }
 
 function stats(){
- const count=lessons().length;
- const done=lessons().filter(mastered).length;
- return {
-  count,
-  done,
-  percent:count?Math.round(done/count*1000)/10:0
- };
+const count=lessons().length;
+const done=lessons().filter(mastered).length;
+return{
+count,
+done,
+percent:count?Math.round(done/count*1000)/10:0
+};
 }
 
 function bar(value){
- const percent=Math.max(0,Math.min(100,Number(value)||0));
-
- return `<div class="track">
- <div class="fill" style="width:${percent}%"></div>
- </div>`;
+const p=Math.max(0,Math.min(100,Number(value)||0));
+return `<div class="track">
+<div class="fill" style="width:${p}%"></div>
+</div>`;
 }
 
 function link(path,label,style="primary"){
- return `<a class="${style}" href="#${path}">
- ${esc(label)}</a>`;
+return `<a class="${style}" href="#${path}">
+${esc(label)}</a>`;
 }
 
 function back(path,label){
- return link(path,"← "+label,"back");
+return link(path,"← "+label,"back");
 }
 
 function screen(type="normal"){
- document.body.className=
- type==="home"?"home-mode":
- type==="practice"?"practice-mode":"";
 
- document.documentElement.lang=lang;
+document.body.classList.toggle(
+"home-mode",type==="home");
 
- document.getElementById("brand").textContent=
- t("Pequeños Genios V5.1","Little Geniuses V5.1");
+document.body.classList.toggle(
+"practice-mode",type==="practice");
 
- document.getElementById("subtitle").textContent=
- t("APRENDE · PRACTICA · DOMINA",
- "LEARN · PRACTICE · MASTER");
+document.documentElement.lang=lang;
 
- document.getElementById("nav").innerHTML=`
- <a href="#inicio">
- <span>🏠</span>${t("Inicio","Home")}</a>
+document.getElementById("brand").textContent=
+t("Pequeños Genios V5.2","Little Geniuses V5.2");
 
- <a href="#lecciones">
- <span>📖</span>${t("Lecciones","Lessons")}</a>
+document.getElementById("subtitle").textContent=
+t("APRENDE · PRACTICA · DOMINA",
+"LEARN · PRACTICE · MASTER");
 
- <a href="#progreso">
- <span>🏆</span>${t("Progreso","Progress")}</a>
+document.getElementById("nav").innerHTML=`
 
- <a href="#ajustes">
- <span>⚙️</span>${t("Ajustes","Settings")}</a>`;
+<a href="#inicio">
+<span>🏠</span>${t("Inicio","Home")}</a>
+
+<a href="#lecciones">
+<span>📖</span>${t("Lecciones","Lessons")}</a>
+
+<a href="#progreso">
+<span>🏆</span>${t("Progreso","Progress")}</a>
+
+<a href="#ajustes">
+<span>⚙️</span>${t("Ajustes","Settings")}</a>`;
+
+window.scrollTo(0,0);
 }
 
-function topPage(){
- window.scrollTo(0,0);
-}
-
-/* ENLACES DIRECTOS SOBRE CADA ICONO */
+/* ENLACES INTERACTIVOS */
 
 function hotspot(label,path,x,y,w,h){
- return `<a
- class="pix-link"
- href="#${path}"
- aria-label="${esc(label)}"
- title="${esc(label)}"
- style="left:${x}%;top:${y}%;
- width:${w}%;height:${h}%">
- </a>`;
+
+return `<a
+class="pix-link"
+href="#${path}"
+aria-label="${esc(label)}"
+title="${esc(label)}"
+style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">
+</a>`;
 }
 
-/* PANTALLA PRINCIPAL */
+/* INICIO FULL SCREEN */
 
 function home(){
 
- if(!window.EDU_SUBJECTS||
- !window.EDU_ALGEBRA_LESSONS){
-  screen();
-  app.innerHTML=`
-  <div class="card">
-  <h2>Error al cargar el currículo</h2>
-  <p>Verifica curriculum.js y algebra.js.</p>
-  <button onclick="location.reload()">
-  Intentar nuevamente</button>
-  </div>`;
-  return;
- }
+if(!window.EDU_SUBJECTS||
+!window.EDU_ALGEBRA_LESSONS){
 
- if(lang==="en"){
-  return library();
- }
+screen();
 
- screen("home");
+app.innerHTML=`
+<div class="card">
+<h2>Error al cargar el currículo</h2>
+<p>Verifica curriculum.js y algebra.js.</p>
+<button onclick="location.reload()">Reintentar</button>
+</div>`;
 
- const s=stats();
+return;
+}
 
- app.innerHTML=`
- <section class="pix-interface">
+if(lang==="en")return library();
 
- <img
- class="pix-art"
- src="main-page(1).png"
- alt="Pequeños Genios V5 con PIX"
- draggable="false"
- onerror="library()">
+screen("home");
 
- ${hotspot(
- "Matemáticas","materia/math",
- 3,37.3,23.5,14.8)}
+const s=stats();
 
- ${hotspot(
- "Ciencias","materia/science",
- 28,37.3,22,14.8)}
+app.innerHTML=`
 
- ${hotspot(
- "Lenguaje","lenguaje",
- 51.3,37.3,22.3,14.8)}
+<section class="pix-interface">
 
- ${hotspot(
- "Estudios Sociales","materia/history",
- 74.8,37.3,22.5,14.8)}
+<img class="pix-art"
+src="main-page(1).png"
+alt="Pequeños Genios V5 con PIX"
+draggable="false"
+onerror="library()">
 
- ${hotspot(
- "Tecnología","materia/technology",
- 3,53.2,23.5,14.7)}
+${hotspot("Matemáticas","materia/math",
+3,37.3,23.5,14.8)}
 
- ${hotspot(
- "Artes","materia/art",
- 28,53.2,22,14.7)}
+${hotspot("Ciencias","materia/science",
+28,37.3,22,14.8)}
 
- ${hotspot(
- "Salud y Bienestar","salud",
- 51.3,53.2,22.3,14.7)}
+${hotspot("Lenguaje","lenguaje",
+51.3,37.3,22.3,14.8)}
 
- ${hotspot(
- "Estudios Bíblicos","biblia",
- 74.8,53.2,22.5,14.7)}
+${hotspot("Estudios Sociales","materia/history",
+74.8,37.3,22.5,14.8)}
 
- <div class="pix-progress">
+${hotspot("Tecnología","materia/technology",
+3,53.2,23.5,14.7)}
 
- <div class="pix-progress-title">
- <span>🏆 Mi Progreso</span>
- <span class="pix-percentage">
- ${s.percent}%
- </span>
- </div>
+${hotspot("Artes","materia/art",
+28,53.2,22,14.7)}
 
- <div class="pix-track">
- <div class="pix-fill"
- style="width:${s.percent}%"></div>
- </div>
+${hotspot("Salud y Bienestar","salud",
+51.3,53.2,22.3,14.7)}
 
- <div class="pix-count">
- ${s.done} de ${s.count} lecciones dominadas
- </div>
+${hotspot("Estudios Bíblicos","biblia",
+74.8,53.2,22.5,14.7)}
 
- </div>
+<div class="pix-progress">
 
- ${hotspot(
- "Mi Progreso","progreso",
- 3,69.5,94,14.5)}
+<div class="pix-progress-title">
+<span>🏆 Mi Progreso</span>
+<span class="pix-percentage">${s.percent}%</span>
+</div>
 
- ${hotspot(
- "Inicio","inicio",
- 1,86,26,12.5)}
+<div class="pix-track">
+<div class="pix-fill"
+style="width:${s.percent}%"></div>
+</div>
 
- ${hotspot(
- "Lecciones","lecciones",
- 27,86,23,12.5)}
+<div class="pix-count">
+${s.done} de ${s.count} lecciones dominadas
+</div>
 
- ${hotspot(
- "Progreso","progreso",
- 50,86,24,12.5)}
+</div>
 
- ${hotspot(
- "Ajustes","ajustes",
- 74,86,25,12.5)}
+${hotspot("Mi Progreso","progreso",
+3,69.5,94,14.5)}
 
- </section>`;
+${hotspot("Inicio","inicio",
+1,86,26,12.5)}
 
- topPage();
+${hotspot("Lecciones","lecciones",
+27,86,23,12.5)}
+
+${hotspot("Progreso","progreso",
+50,86,24,12.5)}
+
+${hotspot("Ajustes","ajustes",
+74,86,25,12.5)}
+
+</section>`;
 }
 
 /* BIBLIOTECA */
 
 function library(){
- screen();
 
- app.innerHTML=`
+screen();
 
- ${back("inicio",t("Inicio","Home"))}
+app.innerHTML=`
 
- <div class="card center">
- <div class="robot">🤖</div>
- <h2>${t("¡Hola! Soy PIX.","Hello! I'm PIX.")}</h2>
- <p>${t("Selecciona una materia.",
- "Choose a subject.")}</p>
- </div>
+${back("inicio",t("Inicio","Home"))}
 
- <h2>${t("Todas las materias","All subjects")}</h2>
+<div class="card center">
 
- <div class="grid">
+<div class="robot">🤖</div>
 
- ${(window.EDU_SUBJECTS??[]).map(s=>`
- <a class="subject"
- href="#materia/${s.id}">
- <span class="emoji">${s.icon}</span>
- ${esc(tr(s))}
- <small>${s.courses.length}
- ${t("cursos","courses")}</small>
- </a>`).join("")}
+<h2>${t("¡Hola! Soy PIX.","Hello! I'm PIX.")}</h2>
 
- <a class="subject" href="#salud">
- <span class="emoji">💪</span>
- ${t("Salud y Bienestar","Health and Wellness")}
- </a>
+<p>${t("Selecciona una materia.",
+"Choose a subject.")}</p>
 
- <a class="subject" href="#biblia">
- <span class="emoji">📜</span>
- ${t("Estudios Bíblicos","Bible Studies")}
- </a>
+</div>
 
- </div>`;
+<h2>${t("Todas las materias","All subjects")}</h2>
 
- topPage();
+<div class="grid">
+
+${(window.EDU_SUBJECTS??[]).map(s=>`
+
+<a class="subject" href="#materia/${s.id}">
+
+<span class="emoji">${s.icon}</span>
+
+${esc(tr(s))}
+
+<small>${s.courses.length}
+${t("cursos","courses")}</small>
+
+</a>`).join("")}
+
+<a class="subject" href="#salud">
+<span class="emoji">💪</span>
+${t("Salud y Bienestar","Health and Wellness")}
+</a>
+
+<a class="subject" href="#biblia">
+<span class="emoji">📜</span>
+${t("Estudios Bíblicos","Bible Studies")}
+</a>
+
+</div>`;
 }
 
 function languageMenu(){
- screen();
 
- app.innerHTML=`
- ${back("inicio",t("Inicio","Home"))}
- <h2>📚 ${t("Lenguaje","Language")}</h2>
+screen();
 
- <div class="grid">
- <a class="subject" href="#materia/spanish">
- <span class="emoji">📖</span>Español</a>
+app.innerHTML=`
 
- <a class="subject" href="#materia/english">
- <span class="emoji">🔤</span>English</a>
- </div>`;
+${back("inicio",t("Inicio","Home"))}
 
- topPage();
+<h2>📚 ${t("Lenguaje","Language")}</h2>
+
+<div class="grid">
+
+<a class="subject" href="#materia/spanish">
+<span class="emoji">📖</span>Español
+</a>
+
+<a class="subject" href="#materia/english">
+<span class="emoji">🔤</span>English
+</a>
+
+</div>`;
 }
 
 function healthMenu(){
- screen();
 
- app.innerHTML=`
- ${back("inicio",t("Inicio","Home"))}
+screen();
 
- <h2>💪 ${t("Salud y Bienestar","Health and Wellness")}</h2>
+app.innerHTML=`
 
- <div class="card">
+${back("inicio",t("Inicio","Home"))}
 
- ${link("curso/practical-nutrition",
- t("🥗 Nutrición","🥗 Nutrition"))}
+<h2>💪 ${t("Salud y Bienestar","Health and Wellness")}</h2>
 
- ${link("curso/science-anatomy",
- t("🫀 Anatomía","🫀 Anatomy"))}
+<div class="card">
 
- ${link("curso/practical-safety",
- t("🛡️ Seguridad","🛡️ Safety"))}
+${link("curso/practical-nutrition",
+t("🥗 Nutrición","🥗 Nutrition"))}
 
- </div>`;
+${link("curso/science-anatomy",
+t("🫀 Anatomía","🫀 Anatomy"))}
 
- topPage();
+${link("curso/practical-safety",
+t("🛡️ Seguridad","🛡️ Safety"))}
+
+</div>`;
 }
 
 function bibleMenu(){
- screen();
 
- app.innerHTML=`
- ${back("inicio",t("Inicio","Home"))}
+screen();
 
- <h2>📜 ${t("Estudios Bíblicos","Bible Studies")}</h2>
+app.innerHTML=`
 
- <div class="card">
- <h3>${t("Plan de estudios","Curriculum plan")}</h3>
+${back("inicio",t("Inicio","Home"))}
 
- <p>${t("Introducción a las Escrituras",
- "Introduction to Scripture")}</p>
+<h2>📜 ${t("Estudios Bíblicos","Bible Studies")}</h2>
 
- <p>${t("Historia bíblica","Biblical History")}</p>
+<div class="card">
 
- <p>${t("Geografía bíblica","Biblical Geography")}</p>
+<h3>${t("Plan de estudios","Curriculum plan")}</h3>
 
- <p>${t("Personajes bíblicos","Biblical Figures")}</p>
+<p>${t("Introducción a las Escrituras",
+"Introduction to Scripture")}</p>
 
- <p>${t("Leyes y enseñanzas","Laws and Teachings")}</p>
+<p>${t("Historia bíblica","Biblical History")}</p>
 
- <small>${t("Lecciones en desarrollo.",
- "Lessons under development.")}</small>
- </div>`;
+<p>${t("Geografía bíblica","Biblical Geography")}</p>
 
- topPage();
+<p>${t("Personajes bíblicos","Biblical Figures")}</p>
+
+<p>${t("Leyes y enseñanzas","Laws and Teachings")}</p>
+
+<small>${t("Lecciones en desarrollo.",
+"Lessons under development.")}</small>
+
+</div>`;
 }
 
-/* MATERIAS Y CURSOS */
+/* MATERIAS */
 
 function openSubject(id){
- screen();
 
- const subject=getEduSubject(id);
- if(!subject)return library();
+screen();
 
- const courses=getEduCourses(id);
+const subject=getEduSubject(id);
 
- app.innerHTML=`
- ${back("inicio",t("Inicio","Home"))}
+if(!subject)return library();
 
- <h2>${subject.icon} ${esc(tr(subject))}</h2>
+const courses=getEduCourses(id);
 
- ${courses.map(c=>{
+app.innerHTML=`
 
- const list=courseLessons(c.id);
- const done=list.filter(mastered).length;
+${back("inicio",t("Inicio","Home"))}
 
- return `<div class="card">
+<h2>${subject.icon} ${esc(tr(subject))}</h2>
 
- <h3>${esc(tr(c))}</h3>
+${courses.map(c=>{
 
- <small>${list.length?
- list.length+" "+t("lecciones disponibles","available lessons"):
- t("Contenido en desarrollo","Content in development")}
- </small>
+const list=courseLessons(c.id);
+const done=list.filter(mastered).length;
 
- ${bar(list.length?done/list.length*100:0)}
+return `<div class="card">
 
- ${link("curso/"+c.id,
- t("Explorar curso →","Explore course →"))}
+<h3>${esc(tr(c))}</h3>
 
- </div>`;
+<small>${list.length?
+list.length+" "+t("lecciones disponibles","available lessons"):
+t("Contenido en desarrollo","Content in development")}
+</small>
 
- }).join("")}`;
+${bar(list.length?done/list.length*100:0)}
 
- topPage();
+${link("curso/"+c.id,
+t("Explorar curso →","Explore course →"))}
+
+</div>`;
+
+}).join("")}`;
 }
 
+/* CURSOS Y NIVELES */
+
 function openCourse(id){
- screen();
 
- const course=getEduCourse(id);
- if(!course)return library();
+screen();
 
- app.innerHTML=`
+const course=getEduCourse(id);
 
- ${back("materia/"+course.subject,
- t("Materias","Subjects"))}
+if(!course)return library();
 
- <h2>${esc(tr(course))}</h2>
+app.innerHTML=`
 
- ${EDU_LEVELS.map(level=>{
+${back("materia/"+course.subject,
+t("Materias","Subjects"))}
 
- const list=courseLessons(id,level.id);
- const done=list.filter(mastered).length;
- const available=unlocked(id,level.id);
+<h2>${esc(tr(course))}</h2>
 
- return `<div class="card"
- style="border-left:5px solid ${level.color}">
+${EDU_LEVELS.map(level=>{
 
- <small>${t("Nivel","Level")} ${level.id}</small>
+const list=courseLessons(id,level.id);
+const done=list.filter(mastered).length;
+const available=unlocked(id,level.id);
 
- <h3>${esc(tr(level))}</h3>
+return `<div class="card"
+style="border-left:5px solid ${level.color}">
 
- <p>${done}/${list.length}
- ${t("lecciones dominadas","mastered lessons")}</p>
+<small>${t("Nivel","Level")} ${level.id}</small>
 
- ${bar(list.length?done/list.length*100:0)}
+<h3>${esc(tr(level))}</h3>
 
- ${list.length&&available?
+<p>${done}/${list.length}
+${t("lecciones dominadas","mastered lessons")}</p>
 
- link("nivel/"+id+"/"+level.id,
- t("Comenzar nivel","Start level")):
+${bar(list.length?done/list.length*100:0)}
 
- `<button class="primary" disabled>
- ${!list.length?
- t("En desarrollo","In development"):
- t("🔒 Completa el nivel anterior",
- "🔒 Complete previous level")}
- </button>`}
+${list.length&&available?
 
- </div>`;
+link("nivel/"+id+"/"+level.id,
+t("Comenzar nivel","Start level")):
 
- }).join("")}`;
+`<button class="primary" disabled>
+${!list.length?
+t("En desarrollo","In development"):
+t("🔒 Completa el nivel anterior",
+"🔒 Complete previous level")}
+</button>`}
 
- topPage();
+</div>`;
+
+}).join("")}`;
 }
 
 function openLevel(id,level){
- screen();
 
- if(!unlocked(id,level))return openCourse(id);
+screen();
 
- const list=courseLessons(id,level);
+if(!unlocked(id,level))return openCourse(id);
 
- app.innerHTML=`
+const list=courseLessons(id,level);
 
- ${back("curso/"+id,t("Niveles","Levels"))}
+app.innerHTML=`
 
- <h2>${esc(tr(getEduLevel(level)))}</h2>
+${back("curso/"+id,t("Niveles","Levels"))}
 
- ${list.map((item,i)=>{
+<h2>${esc(tr(getEduLevel(level)))}</h2>
 
- const available=list.slice(0,i).every(mastered);
+${list.map((item,i)=>{
 
- return `<div class="card">
+const available=list.slice(0,i).every(mastered);
 
- <small>${t("Lección","Lesson")} ${i+1}</small>
+return `<div class="card">
 
- <h3>${mastered(item)?"🏆":"📘"}
- ${esc(tr(item.title))}</h3>
+<small>${t("Lección","Lesson")} ${i+1}</small>
 
- <p>${t("Dominio","Mastery")}:
- ${Number(records[item.id])||0}%</p>
+<h3>${mastered(item)?"🏆":"📘"}
+${esc(tr(item.title))}</h3>
 
- ${bar(records[item.id]??0)}
+<p>${t("Dominio","Mastery")}:
+${Number(records[item.id])||0}%</p>
 
- ${available?
- link("leccion/"+item.id,t("Estudiar","Study")):
- `<button class="primary" disabled>
- ${t("🔒 Completa la lección anterior",
- "🔒 Complete previous lesson")}
- </button>`}
+${bar(records[item.id]??0)}
 
- </div>`;
+${available?
 
- }).join("")}`;
+link("leccion/"+item.id,t("Estudiar","Study")):
 
- topPage();
+`<button class="primary" disabled>
+${t("🔒 Completa la lección anterior",
+"🔒 Complete previous lesson")}
+</button>`}
+
+</div>`;
+
+}).join("")}`;
 }
 
 /* TEORÍA Y EJEMPLOS */
 
 function openLesson(id){
- screen();
 
- lesson=lessons().find(l=>l.id===id);
+screen();
 
- if(!lesson)return library();
+lesson=lessons().find(l=>l.id===id);
 
- const list=courseLessons(lesson.course,lesson.level);
- const position=list.findIndex(l=>l.id===id);
+if(!lesson)return library();
 
- if(!unlocked(lesson.course,lesson.level)){
-  return openCourse(lesson.course);
- }
+const list=courseLessons(lesson.course,lesson.level);
 
- if(!list.slice(0,position).every(mastered)){
-  return openLevel(lesson.course,lesson.level);
- }
+const position=list.findIndex(l=>l.id===id);
 
- app.innerHTML=`
-
- ${back("nivel/"+lesson.course+"/"+lesson.level,
- t("Lecciones","Lessons"))}
-
- <h2>${esc(tr(lesson.title))}</h2>
-
- <div class="card">
- <h3>🎯 ${t("Objetivo","Objective")}</h3>
- <p>${esc(tr(lesson.objective))}</p>
- </div>
-
- <div class="card">
- <h3>📖 ${t("Teoría y explicación","Theory and explanation")}</h3>
- <p>${esc(tr(lesson.theory))}</p>
- </div>
-
- <div class="card">
-
- <h3>💡 ${t("Ejemplos resueltos","Worked examples")}</h3>
-
- <div class="example">
- ${esc(tr(lesson.example))}
- </div>
-
- <ol>
- ${(lesson.steps??[]).map(s=>
- `<li>${esc(tr(s))}</li>`).join("")}
- </ol>
-
- </div>
-
- <div class="card">
-
- <h3>✏️ ${t("Practicar","Practice")}</h3>
-
- <button class="primary"
- onclick="startPractice('guided')">
- ${t("Práctica guiada","Guided practice")}
- </button>
-
- <button class="secondary"
- onclick="startPractice('independent')">
- ${t("Práctica independiente","Independent practice")}
- </button>
-
- <button class="secondary"
- onclick="startPractice('assessment')">
- ${t("Evaluación","Assessment")}
- </button>
-
- <small>${t("Dominio requerido","Required mastery")}:
- ${threshold()}%</small>
-
- </div>`;
-
- topPage();
+if(!unlocked(lesson.course,lesson.level)){
+return openCourse(lesson.course);
 }
 
-/* SISTEMA DE EJERCICIOS */
+if(!list.slice(0,position).every(mastered)){
+return openLevel(lesson.course,lesson.level);
+}
+
+app.innerHTML=`
+
+${back("nivel/"+lesson.course+"/"+lesson.level,
+t("Lecciones","Lessons"))}
+
+<h2>${esc(tr(lesson.title))}</h2>
+
+<div class="card">
+
+<h3>🎯 ${t("Objetivo","Objective")}</h3>
+
+<p>${esc(tr(lesson.objective))}</p>
+
+</div>
+
+<div class="card">
+
+<h3>📖 ${t("Teoría y explicación","Theory and explanation")}</h3>
+
+<p>${esc(tr(lesson.theory))}</p>
+
+</div>
+
+<div class="card">
+
+<h3>💡 ${t("Ejemplos resueltos","Worked examples")}</h3>
+
+<div class="example">
+${esc(tr(lesson.example))}
+</div>
+
+<ol>
+
+${(lesson.steps??[]).map(s=>
+`<li>${esc(tr(s))}</li>`).join("")}
+
+</ol>
+
+</div>
+
+<div class="card">
+
+<h3>✏️ ${t("Practicar","Practice")}</h3>
+
+<button class="primary" onclick="startPractice('guided')">
+${t("Práctica guiada","Guided practice")}
+</button>
+
+<button class="secondary" onclick="startPractice('independent')">
+${t("Práctica independiente","Independent practice")}
+</button>
+
+<button class="secondary" onclick="startPractice('assessment')">
+${t("Evaluación","Assessment")}
+</button>
+
+<small>${t("Dominio requerido","Required mastery")}:
+${threshold()}%</small>
+
+</div>`;
+}
+
+/* EJERCICIOS */
 
 function startPractice(value){
- if(!lesson)return library();
 
- mode=value;
+if(!lesson)return library();
 
- const settings=window.EDU_SETTINGS??{};
+mode=value;
 
- total=mode==="guided"?
- settings.guidedPracticeQuestions??5:
- mode==="independent"?
- settings.independentPracticeQuestions??10:
- settings.assessmentQuestions??10;
+const settings=window.EDU_SETTINGS??{};
 
- score=0;
- number=0;
- answered=false;
+total=mode==="guided"?
+settings.guidedPracticeQuestions??5:
+mode==="independent"?
+settings.independentPracticeQuestions??10:
+settings.assessmentQuestions??10;
 
- nextQuestion();
+score=0;
+number=0;
+answered=false;
+
+nextQuestion();
 }
 
 function validQuestion(q){
- return q&&
- Array.isArray(q.options)&&
- q.options.length>=2&&
- Number.isInteger(q.correct)&&
- q.correct>=0&&
- q.correct<q.options.length&&
- tr(q.options[q.correct])===tr(q.answer)&&
- new Set(q.options.map(tr)).size===q.options.length;
+
+return q&&
+Array.isArray(q.options)&&
+q.options.length>=2&&
+Number.isInteger(q.correct)&&
+q.correct>=0&&
+q.correct<q.options.length&&
+tr(q.options[q.correct])===tr(q.answer)&&
+new Set(q.options.map(tr)).size===q.options.length;
 }
 
 function nextQuestion(){
 
- if(number>=total)return finishPractice();
+if(number>=total)return finishPractice();
 
- screen("practice");
+screen("practice");
 
- answered=false;
- question=null;
+answered=false;
+question=null;
 
- try{
+try{
 
- for(let i=0;i<20;i++){
-  const q=lesson.generator(lang);
+for(let i=0;i<20;i++){
 
-  if(validQuestion(q)){
-   question=q;
-   break;
-  }
- }
+const q=lesson.generator(lang);
 
- if(!question)throw new Error("Invalid question");
+if(validQuestion(q)){
+question=q;
+break;
+}
 
- }catch(e){
+}
 
- app.innerHTML=`
- <div class="card">
+if(!question)throw new Error("Invalid question");
 
- <h2>${t("Error en el ejercicio","Exercise error")}</h2>
+}catch(e){
 
- <p>${t("Tu progreso no será afectado.",
- "Your progress will not be affected.")}</p>
+app.innerHTML=`
 
- <button class="primary"
- onclick="openLesson('${lesson.id}')">
- ${t("Regresar","Back")}</button>
+<div class="card">
 
- </div>`;
+<h2>${t("Error en el ejercicio","Exercise error")}</h2>
 
- return;
- }
+<p>${t("Tu progreso no será afectado.",
+"Your progress will not be affected.")}</p>
 
- app.innerHTML=`
+<button class="primary"
+onclick="openLesson('${lesson.id}')">
+${t("Regresar","Back")}
+</button>
 
- <div class="practice-top">
+</div>`;
 
- <button onclick="openLesson('${lesson.id}')">
- ← ${t("Salir","Exit")}
- </button>
+return;
+}
 
- <strong>${t("Ejercicio","Exercise")}
- ${number+1}/${total}</strong>
+app.innerHTML=`
 
- </div>
+<div class="practice-top">
 
- ${bar(number/total*100)}
+<button onclick="openLesson('${lesson.id}')">
+← ${t("Salir","Exit")}
+</button>
 
- <h3>${esc(tr(lesson.title))}</h3>
+<strong>${t("Ejercicio","Exercise")}
+${number+1}/${total}</strong>
 
- <div class="card">
+</div>
 
- <div class="robot">🤖</div>
+${bar(number/total*100)}
 
- <h2 class="practice-question">
- ${esc(tr(question.question))}
- </h2>
+<h3>${esc(tr(lesson.title))}</h3>
 
- <div class="grid">
+<div class="card">
 
- ${question.options.map((option,i)=>`
- <button class="answer"
- onclick="choose(${i},this)">
- ${esc(tr(option))}
- </button>`).join("")}
+<div class="robot">🤖</div>
 
- </div>
+<h2 class="practice-question">
+${esc(tr(question.question))}
+</h2>
 
- <div class="feedback" id="feedback"
- role="status" aria-live="polite"></div>
+<div class="grid">
 
- <button class="primary"
- id="next" disabled
- onclick="advance()">
+${question.options.map((option,i)=>`
 
- ${number+1===total?
- t("Ver resultados","View results"):
- t("Siguiente ejercicio","Next exercise")} →
+<button class="answer" onclick="choose(${i},this)">
+${esc(tr(option))}
+</button>`).join("")}
 
- </button>
+</div>
 
- ${mode!=="assessment"?`
- <details>
- <summary>💡 ${t("Necesito ayuda","I need help")}</summary>
- <p>${esc(tr(lesson.hint))}</p>
- </details>`:""}
+<div class="feedback" id="feedback"
+role="status" aria-live="polite"></div>
 
- ${mode==="guided"?`
- <details>
- <summary>📖 ${t("Repasar teoría","Review theory")}</summary>
- <p>${esc(tr(lesson.theory))}</p>
- <p>${esc(tr(lesson.example))}</p>
- </details>`:""}
+<button class="primary" id="next"
+disabled onclick="advance()">
 
- </div>`;
+${number+1===total?
+t("Ver resultados","View results"):
+t("Siguiente ejercicio","Next exercise")} →
 
- topPage();
+</button>
+
+${mode!=="assessment"?`
+
+<details>
+
+<summary>💡 ${t("Necesito ayuda","I need help")}</summary>
+
+<p>${esc(tr(lesson.hint))}</p>
+
+</details>`:""}
+
+${mode==="guided"?`
+
+<details>
+
+<summary>📖 ${t("Repasar teoría","Review theory")}</summary>
+
+<p>${esc(tr(lesson.theory))}</p>
+
+<p>${esc(tr(lesson.example))}</p>
+
+</details>`:""}
+
+</div>`;
 }
 
 function choose(index,button){
 
- if(answered||!question)return;
+if(answered||!question)return;
 
- answered=true;
+answered=true;
 
- const correct=index===question.correct;
+const correct=index===question.correct;
 
- if(correct)score++;
+if(correct)score++;
 
- document.querySelectorAll(".answer")
- .forEach((b,i)=>{
+document.querySelectorAll(".answer")
+.forEach((b,i)=>{
 
- b.disabled=true;
+b.disabled=true;
 
- if(i===question.correct){
-  b.classList.add("correct");
- }
+if(i===question.correct){
+b.classList.add("correct");
+}
 
- });
+});
 
- if(!correct)button.classList.add("wrong");
+if(!correct)button.classList.add("wrong");
 
- const feedback=document.getElementById("feedback");
+const feedback=document.getElementById("feedback");
 
- feedback.className="feedback "+(correct?"good":"bad");
+feedback.className="feedback "+(correct?"good":"bad");
 
- feedback.innerHTML=`
+feedback.innerHTML=`
 
- <strong>${correct?
- t("¡Excelente trabajo! 🎉","Excellent work! 🎉"):
- t("Respuesta correcta: ","Correct answer: ")+
- esc(tr(question.options[question.correct]))}
- </strong>
+<strong>${correct?
 
- <p>${esc(tr(question.explanation))}</p>`;
+t("¡Excelente trabajo! 🎉","Excellent work! 🎉"):
 
- const next=document.getElementById("next");
- next.disabled=false;
+t("Respuesta correcta: ","Correct answer: ")+
+esc(tr(question.options[question.correct]))}
 
- requestAnimationFrame(()=>{
+</strong>
 
- if(!next.isConnected)return;
+<p>${esc(tr(question.explanation))}</p>`;
 
- const bottom=document.getElementById("nav")
- .getBoundingClientRect().top;
+const next=document.getElementById("next");
 
- const difference=next.getBoundingClientRect().bottom-bottom;
+next.disabled=false;
 
- if(difference>0){
-  window.scrollBy({
-   top:difference+15,
-   behavior:"smooth"
-  });
- }
+requestAnimationFrame(()=>{
 
- });
+if(!next.isConnected)return;
+
+const bottom=document.getElementById("nav")
+.getBoundingClientRect().top;
+
+const diff=next.getBoundingClientRect().bottom-bottom;
+
+if(diff>0){
+
+window.scrollBy({
+top:diff+15,
+behavior:"smooth"
+});
+
+}
+
+});
 }
 
 function advance(){
- if(!answered)return;
- answered=false;
- number++;
- nextQuestion();
+
+if(!answered)return;
+
+answered=false;
+number++;
+
+nextQuestion();
 }
+
+/* RESULTADOS */
 
 function finishPractice(){
- screen("practice");
 
- const percentage=Math.round(score/total*100);
- const passed=percentage>=threshold();
+screen("practice");
 
- if(mode==="assessment"){
+const percentage=Math.round(score/total*100);
 
- records[lesson.id]=Math.max(
- Number(records[lesson.id])||0,
- percentage
- );
+const passed=percentage>=threshold();
 
- save("edu05-progress",records);
- }
+if(mode==="assessment"){
 
- app.innerHTML=`
+records[lesson.id]=Math.max(
+Number(records[lesson.id])||0,
+percentage
+);
 
- <div class="card center">
-
- <div class="robot">${passed?"🏆":"💪"}</div>
-
- <h2>${t("Resultados","Results")}</h2>
-
- <div class="result">${percentage}%</div>
-
- <p>${score}/${total}
- ${t("respuestas correctas","correct answers")}</p>
-
- ${bar(percentage)}
-
- <p>${mode==="assessment"?
-
- passed?
- t("¡Lección dominada!","Lesson mastered!"):
-
- t("Repasa e inténtalo nuevamente.",
- "Review and try again."):
-
- t("Práctica completada. Realiza la evaluación para registrar tu dominio.",
- "Practice completed. Take the assessment to record mastery.")}
-
- </p>
-
- <button class="primary"
- onclick="startPractice('${mode}')">
- ${t("Intentar nuevamente","Try again")}
- </button>
-
- <button class="secondary"
- onclick="openLesson('${lesson.id}')">
- ${t("Repasar lección","Review lesson")}
- </button>
-
- ${link("nivel/"+lesson.course+"/"+lesson.level,
- t("Continuar aprendiendo","Continue learning"),
- "secondary")}
-
- ${link("inicio",t("Inicio","Home"),"secondary")}
-
- </div>`;
-
- topPage();
+save("edu05-progress",records);
 }
 
-/* PROGRESO */
+app.innerHTML=`
+
+<div class="card center">
+
+<div class="robot">${passed?"🏆":"💪"}</div>
+
+<h2>${t("Resultados","Results")}</h2>
+
+<div class="result">${percentage}%</div>
+
+<p>${score}/${total}
+${t("respuestas correctas","correct answers")}</p>
+
+${bar(percentage)}
+
+<p>${mode==="assessment"?
+
+passed?
+
+t("¡Lección dominada!","Lesson mastered!"):
+
+t("Repasa e inténtalo nuevamente.",
+"Review and try again."):
+
+t("Práctica completada. Realiza la evaluación para registrar tu dominio.",
+"Practice completed. Take the assessment to record mastery.")}
+
+</p>
+
+<button class="primary"
+onclick="startPractice('${mode}')">
+${t("Intentar nuevamente","Try again")}
+</button>
+
+<button class="secondary"
+onclick="openLesson('${lesson.id}')">
+${t("Repasar lección","Review lesson")}
+</button>
+
+${link("nivel/"+lesson.course+"/"+lesson.level,
+t("Continuar aprendiendo","Continue learning"),
+"secondary")}
+
+${link("inicio",t("Inicio","Home"),"secondary")}
+
+</div>`;
+}
+
+/* MI PROGRESO */
 
 function progress(){
- screen();
 
- const s=stats();
+screen();
 
- app.innerHTML=`
+const s=stats();
 
- ${back("inicio",t("Inicio","Home"))}
+app.innerHTML=`
 
- <h2>🏆 ${t("Mi Progreso","My Progress")}</h2>
+${back("inicio",t("Inicio","Home"))}
 
- <div class="card center">
+<h2>🏆 ${t("Mi Progreso","My Progress")}</h2>
 
- <div class="robot">🏅</div>
+<div class="card center">
 
- <div class="result">${s.percent}%</div>
+<div class="robot">🏅</div>
 
- ${bar(s.percent)}
+<div class="result">${s.percent}%</div>
 
- <p>${s.done} ${t("de","of")} ${s.count}
- ${t("lecciones dominadas","mastered lessons")}</p>
+${bar(s.percent)}
 
- <small>${t("Tu progreso se guarda en este dispositivo.",
- "Your progress is saved on this device.")}</small>
+<p>${s.done} ${t("de","of")} ${s.count}
+${t("lecciones dominadas","mastered lessons")}</p>
 
- </div>
+<small>${t("Tu progreso se guarda en este dispositivo.",
+"Your progress is saved on this device.")}</small>
 
- ${lessons()
- .filter(l=>records[l.id]!==undefined)
- .map(l=>`
+</div>
 
- <div class="card">
+${lessons()
+.filter(l=>records[l.id]!==undefined)
+.map(l=>`
 
- <h3>${mastered(l)?"🏆":"📘"}
- ${esc(tr(l.title))}</h3>
+<div class="card">
 
- <strong>${Number(records[l.id])||0}%</strong>
+<h3>${mastered(l)?"🏆":"📘"}
+${esc(tr(l.title))}</h3>
 
- ${bar(records[l.id])}
+<strong>${Number(records[l.id])||0}%</strong>
 
- </div>`).join("")}
+${bar(records[l.id])}
 
- ${link("lecciones",
- t("Continuar aprendiendo","Continue learning"))}`;
+</div>`).join("")}
 
- topPage();
+${link("lecciones",
+t("Continuar aprendiendo","Continue learning"))}`;
 }
 
 /* AJUSTES */
 
 function setLang(value){
- lang=value;
- save("edu05-language",value);
- location.hash="inicio";
- route();
+
+lang=value;
+
+save("edu05-language",value);
+
+location.hash="inicio";
+
+route();
 }
 
 function settings(){
- screen();
 
- app.innerHTML=`
+screen();
 
- ${back("inicio",t("Inicio","Home"))}
+app.innerHTML=`
 
- <h2>⚙️ ${t("Ajustes","Settings")}</h2>
+${back("inicio",t("Inicio","Home"))}
 
- <div class="card">
+<h2>⚙️ ${t("Ajustes","Settings")}</h2>
 
- <h3>🌐 ${t("Idioma","Language")}</h3>
+<div class="card">
 
- <div class="grid">
+<h3>🌐 ${t("Idioma","Language")}</h3>
 
- <button onclick="setLang('es')">
- Español ${lang==="es"?"✓":""}
- </button>
+<div class="grid">
 
- <button onclick="setLang('en')">
- English ${lang==="en"?"✓":""}
- </button>
+<button onclick="setLang('es')">
+Español ${lang==="es"?"✓":""}
+</button>
 
- </div>
- </div>
+<button onclick="setLang('en')">
+English ${lang==="en"?"✓":""}
+</button>
 
- <div class="card center">
+</div>
 
- <div class="robot">🤖</div>
+</div>
 
- <h2>PIX</h2>
+<div class="card center">
 
- <p>${t("Tu compañero de aprendizaje.",
- "Your learning companion.")}</p>
+<div class="robot">🤖</div>
 
- <strong>Pequeños Genios V5.1</strong>
+<h2>PIX</h2>
 
- <small>${t("Interfaz interactiva","Interactive interface")}</small>
+<p>${t("Tu compañero de aprendizaje.",
+"Your learning companion.")}</p>
 
- </div>
+<strong>Pequeños Genios V5.2</strong>
 
- <div class="card">
+<small>Full Screen Interactive Edition</small>
 
- <h3>${t("Información académica","Academic information")}</h3>
+</div>
 
- <p>${t("Niveles de dificultad","Difficulty levels")}: 6</p>
+<div class="card">
 
- <p>${t("Dominio requerido","Required mastery")}:
- ${threshold()}%</p>
+<h3>${t("Información académica","Academic information")}</h3>
 
- </div>
+<p>${t("Niveles de dificultad","Difficulty levels")}: 6</p>
 
- ${link("inicio",t("Regresar al inicio","Return home"))}`;
+<p>${t("Dominio requerido","Required mastery")}:
+${threshold()}%</p>
 
- topPage();
+</div>
+
+${link("inicio",t("Regresar al inicio","Return home"))}`;
 }
 
-/* NAVEGACIÓN REAL MEDIANTE ENLACES */
+/* NAVEGACIÓN */
 
 function route(){
 
- const path=location.hash.slice(1)||"inicio";
- const parts=path.split("/");
+const path=location.hash.slice(1)||"inicio";
 
- if(!window.EDU_SUBJECTS||
- !window.EDU_ALGEBRA_LESSONS){
-  return home();
- }
+const parts=path.split("/");
 
- switch(parts[0]){
+if(!window.EDU_SUBJECTS||
+!window.EDU_ALGEBRA_LESSONS){
+return home();
+}
 
- case "inicio":
-  home();
-  break;
+switch(parts[0]){
 
- case "lecciones":
-  library();
-  break;
+case "inicio":
+home();
+break;
 
- case "materia":
-  openSubject(parts[1]);
-  break;
+case "lecciones":
+library();
+break;
 
- case "curso":
-  openCourse(parts[1]);
-  break;
+case "materia":
+openSubject(parts[1]);
+break;
 
- case "nivel":
-  openLevel(parts[1],Number(parts[2]));
-  break;
+case "curso":
+openCourse(parts[1]);
+break;
 
- case "leccion":
-  openLesson(parts[1]);
-  break;
+case "nivel":
+openLevel(parts[1],Number(parts[2]));
+break;
 
- case "lenguaje":
-  languageMenu();
-  break;
+case "leccion":
+openLesson(parts[1]);
+break;
 
- case "salud":
-  healthMenu();
-  break;
+case "lenguaje":
+languageMenu();
+break;
 
- case "biblia":
-  bibleMenu();
-  break;
+case "salud":
+healthMenu();
+break;
 
- case "progreso":
-  progress();
-  break;
+case "biblia":
+bibleMenu();
+break;
 
- case "ajustes":
-  settings();
-  break;
+case "progreso":
+progress();
+break;
 
- default:
-  home();
- }
+case "ajustes":
+settings();
+break;
+
+default:
+home();
+
+}
 }
 
 window.addEventListener("hashchange",route);
 
 document.addEventListener("click",event=>{
 
- const anchor=event.target.closest("a[href^='#']");
+const anchor=event.target.closest("a[href^='#']");
 
- if(anchor&&
- anchor.getAttribute("href")===location.hash){
+if(anchor&&
+anchor.getAttribute("href")===location.hash){
 
- event.preventDefault();
- route();
+event.preventDefault();
 
- }
+route();
+
+}
 
 });
 
 route();
 
 </script>
+
 </body>
 </html>
