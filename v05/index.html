@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pequeños Genios V0.5</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5ff;
+ color:#202c50;
+}
+header{
+ background:linear-gradient(135deg,#202d60,#7252dc);
+ color:white;
+ padding:24px;
+ border-radius:0 0 28px 28px;
+}
+header h1{margin:12px 0}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:18px 16px 90px;
+}
+button{
+ font:inherit;
+ font-weight:bold;
+ border:0;
+ border-radius:14px;
+ padding:14px;
+ cursor:pointer;
+ color:#202c50;
+ background:#e8eaff;
+}
+button:disabled{
+ opacity:.6;
+ cursor:default;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:20px;
+ margin:14px 0;
+ box-shadow:0 5px 18px #202c5010;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.subject{
+ min-height:135px;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+.emoji{
+ display:block;
+ font-size:38px;
+ margin-bottom:12px;
+}
+.primary{
+ width:100%;
+ background:#6546cf;
+ color:white;
+ margin-top:12px;
+}
+.secondary{
+ width:100%;
+ margin-top:8px;
+}
+.answer{
+ width:100%;
+ margin:6px 0;
+ min-height:52px;
+}
+.example{
+ background:#eef0ff;
+ padding:20px;
+ font-size:24px;
+ text-align:center;
+ border-radius:14px;
+}
+.track{
+ background:#e1e4f0;
+ height:12px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.fill{
+ background:#22a66f;
+ height:100%;
+}
+small{
+ display:block;
+ margin-top:8px;
+}
+p,li{line-height:1.6}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-around;
+ background:white;
+ padding:10px;
+ box-shadow:0 -4px 18px #0001;
+}
+nav button{
+ background:white;
+ font-size:14px;
+}
+.good{color:#168451}
+.bad{color:#c62828}
+</style>
+</head>
+
+<body>
+
+<header>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<small>LEARN · PLAY · DISCOVER</small>
+<div>
+<button onclick="setLang('es')">ES</button>
+<button onclick="setLang('en')">EN</button>
+</div>
+</div>
+<h1 id="brand"></h1>
+<p id="subtitle"></p>
+<small>VERSION 0.5</small>
+</header>
+
+<main id="app"></main>
+
+<nav>
+<button onclick="home()">🏠 <span id="homeLabel"></span></button>
+<button onclick="progress()">📊 <span id="progressLabel"></span></button>
+</nav>
+
+<script src="curriculum.js"></script>
+<script src="algebra.js"></script>
+
+<script>
+"use strict";
+
+const app=document.getElementById("app");
+
+function load(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key))??fallback;
+ }catch(e){
+  return fallback;
+ }
+}
+
+function save(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+ }catch(e){}
+}
+
+let lang=load("edu05-language","es");
+let records=load("edu05-progress",{});
+let currentLesson=null;
+let currentCourse=null;
+let currentLevel=1;
+let question=null;
+let questionNumber=0;
+let score=0;
+let mode="guided";
+let answered=false;
+let total=5;
+
+const t=(es,en)=>lang==="es"?es:en;
+
+function tr(value){
+ if(value===null||value===undefined)return "";
+ if(typeof value==="object")
+  return value[lang]??value.es??"";
+ return String(value);
+}
+
+function esc(value){
+ return String(value??"")
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#39;");
+}
+
+function setLang(value){
+ lang=value;
+ save("edu05-language",lang);
+ home();
+}
+
+function updateHeader(){
+ document.documentElement.lang=lang;
+
+ document.getElementById("brand").textContent=
+ t("🤖 Pequeños Genios","🤖 Little Geniuses");
+
+ document.getElementById("subtitle").textContent=
+ t("Aprende desde los fundamentos",
+   "Learn from the foundations");
+
+ document.getElementById("homeLabel").textContent=
+ t("Inicio","Home");
+
+ document.getElementById("progressLabel").textContent=
+ t("Progreso","Progress");
+}
+
+function allLessons(){
+ return window.EDU_ALGEBRA_LESSONS??[];
+}
+
+function courseLessons(courseId,level){
+ return allLessons()
+ .filter(l=>l.course===courseId&&
+ (level===undefined||l.level===level))
+ .sort((a,b)=>a.order-b.order);
+}
+
+function mastered(lesson){
+ return (records[lesson.id]??0)>=
+ (window.EDU_SETTINGS?.masteryThreshold??90);
+}
+
+function levelComplete(courseId,level){
+ const list=courseLessons(courseId,level);
+ return list.length>0&&list.every(mastered);
+}
+
+function home(){
+ updateHeader();
+
+ if(!window.EDU_SUBJECTS||!window.EDU_ALGEBRA_LESSONS){
+  app.innerHTML=`
+  <div class="card">
+  <h2>${t("Error al cargar módulos","Module loading error")}</h2>
+  <p>${t("Verifica curriculum.js y algebra.js.",
+  "Check curriculum.js and algebra.js.")}</p>
+  </div>`;
+  return;
+ }
+
+ app.innerHTML=`
+ <div class="card">
+ <h2>${t("Tu aventura educativa","Your learning adventure")}</h2>
+ <p>${t("Aprende, practica y demuestra tu dominio.",
+ "Learn, practice and demonstrate mastery.")}</p>
+ <strong>🏆 ${Object.values(records).filter(v=>v>=90).length}
+ ${t("lecciones dominadas","mastered lessons")}</strong>
+ </div>
+
+ <h2>${t("Materias","Subjects")}</h2>
+
+ <div class="grid">
+ ${EDU_SUBJECTS.map(s=>`
+ <button class="subject"
+ style="background:${s.color}"
+ onclick="openSubject('${s.id}')">
+ <span class="emoji">${s.icon}</span>
+ ${esc(tr(s))}
+ <small>${s.courses.length}
+ ${t("cursos","courses")}</small>
+ </button>
+ `).join("")}
+ </div>`;
+
+ window.scrollTo(0,0);
+}
+
+function openSubject(id){
+ const subject=getEduSubject(id);
+ if(!subject)return home();
+
+ const courses=getEduCourses(id);
+
+ app.innerHTML=`
+ <button onclick="home()">← ${t("Inicio","Home")}</button>
+ <h2>${subject.icon} ${esc(tr(subject))}</h2>
+
+ ${courses.map(c=>`
+ <div class="card">
+ <h3>${esc(tr(c))}</h3>
+ <small>${courseLessons(c.id).length}
+ ${t("lecciones disponibles","available lessons")}</small>
+ <button class="primary"
+ onclick="openCourse('${c.id}')">
+ ${t("Explorar curso","Explore course")} →
+ </button>
+ </div>
+ `).join("")}`;
+
+ window.scrollTo(0,0);
+}
+
+function openCourse(id){
+ currentCourse=getEduCourse(id);
+ if(!currentCourse)return home();
+
+ app.innerHTML=`
+ <button onclick="openSubject('${currentCourse.subject}')">
+ ← ${t("Materias","Subjects")}
+ </button>
+
+ <h2>${esc(tr(currentCourse))}</h2>
+
+ ${EDU_LEVELS.map(level=>{
+ const lessons=courseLessons(id,level.id);
+ const done=lessons.filter(mastered).length;
+ const unlocked=level.id===1||
+ levelComplete(id,level.id-1);
+
+ return `
+ <div class="card"
+ style="border-left:6px solid ${level.color}">
+ <small>${t("Nivel","Level")} ${level.id}</small>
+ <h3>${esc(tr(level))}</h3>
+
+ <p>${done}/${lessons.length}
+ ${t("lecciones dominadas","mastered lessons")}</p>
+
+ <div class="track">
+ <div class="fill" style="width:${
+ lessons.length?done/lessons.length*100:0}%">
+ </div>
+ </div>
+
+ <button class="primary"
+ ${!lessons.length||!unlocked?"disabled":""}
+ onclick="openLevel(${level.id})">
+ ${!lessons.length?
+ t("En desarrollo","In development"):
+ !unlocked?
+ t("🔒 Completa el nivel anterior",
+ "🔒 Complete previous level"):
+ t("Comenzar nivel","Start level")}
+ </button>
+ </div>`;
+ }).join("")}`;
+
+ window.scrollTo(0,0);
+}
+
+function openLevel(level){
+ currentLevel=level;
+
+ if(level>1&&!levelComplete(currentCourse.id,level-1))
+ return openCourse(currentCourse.id);
+
+ const lessons=courseLessons(currentCourse.id,level);
+
+ app.innerHTML=`
+ <button onclick="openCourse('${currentCourse.id}')">
+ ← ${t("Niveles","Levels")}
+ </button>
+
+ <h2>${esc(tr(getEduLevel(level)))}</h2>
+
+ ${lessons.map((lesson,i)=>{
+ const unlocked=i===0||mastered(lessons[i-1]);
+ return `
+ <div class="card">
+ <small>${t("Lección","Lesson")} ${i+1}</small>
+ <h3>${mastered(lesson)?"🏆":"📘"}
+ ${esc(tr(lesson.title))}</h3>
+
+ <p>${t("Dominio","Mastery")}:
+ ${records[lesson.id]??0}%</p>
+
+ <button class="primary"
+ ${!unlocked?"disabled":""}
+ onclick="openLesson('${lesson.id}')">
+ ${unlocked?
+ t("Estudiar","Study"):
+ t("🔒 Completa la lección anterior",
+ "🔒 Complete previous lesson")}
+ </button>
+ </div>`;
+ }).join("")}`;
+
+ window.scrollTo(0,0);
+}
+
+function openLesson(id){
+ currentLesson=allLessons().find(l=>l.id===id);
+ if(!currentLesson)return;
+
+ currentCourse=getEduCourse(currentLesson.course);
+ currentLevel=currentLesson.level;
+
+ const list=courseLessons(currentLesson.course,currentLevel);
+ const position=list.findIndex(l=>l.id===id);
+
+ if(position>0&&!mastered(list[position-1]))
+ return openLevel(currentLevel);
+
+ app.innerHTML=`
+ <button onclick="openLevel(${currentLevel})">
+ ← ${t("Lecciones","Lessons")}
+ </button>
+
+ <h2>${esc(tr(currentLesson.title))}</h2>
+
+ <div class="card">
+ <h3>🎯 ${t("Objetivo","Objective")}</h3>
+ <p>${esc(tr(currentLesson.objective))}</p>
+ </div>
+
+ <div class="card">
+ <h3>📖 ${t("Teoría y explicación","Theory and explanation")}</h3>
+ <p>${esc(tr(currentLesson.theory))}</p>
+ </div>
+
+ <div class="card">
+ <h3>💡 ${t("Ejemplos resueltos","Worked examples")}</h3>
+
+ <div class="example">
+ ${esc(tr(currentLesson.example))}
+ </div>
+
+ <ol>
+ ${(currentLesson.steps??[]).map(step=>
+ `<li>${esc(tr(step))}</li>`).join("")}
+ </ol>
+ </div>
+
+ <div class="card">
+ <h3>✏️ ${t("Practicar","Practice")}</h3>
+
+ <button class="primary" onclick="startPractice('guided')">
+ ${t("Práctica guiada","Guided practice")}
+ </button>
+
+ <button class="secondary" onclick="startPractice('independent')">
+ ${t("Práctica independiente","Independent practice")}
+ </button>
+
+ <button class="secondary" onclick="startPractice('assessment')">
+ ${t("Evaluación","Assessment")}
+ </button>
+
+ <small>${t("Dominio requerido: 90%",
+ "Required mastery: 90%")}</small>
+ </div>`;
+
+ window.scrollTo(0,0);
+}
+
+function startPractice(value){
+ mode=value;
+
+ total=mode==="guided"?
+ EDU_SETTINGS.guidedPracticeQuestions:
+ mode==="independent"?
+ EDU_SETTINGS.independentPracticeQuestions:
+ EDU_SETTINGS.assessmentQuestions;
+
+ questionNumber=0;
+ score=0;
+ nextQuestion();
+}
+
+function nextQuestion(){
+ if(questionNumber>=total)
+ return finishPractice();
+
+ answered=false;
+
+ try{
+  question=currentLesson.generator(lang);
+
+  if(!question||
+  !Array.isArray(question.options)||
+  question.options.length<2||
+  !Number.isInteger(question.correct)||
+  question.correct<0||
+  question.correct>=question.options.length||
+  String(question.options[question.correct])!==String(question.answer)||
+  new Set(question.options.map(String)).size!==question.options.length)
+  throw new Error("Invalid exercise");
+
+ }catch(e){
+  app.innerHTML=`
+  <div class="card">
+  <h2>${t("Error en el ejercicio","Exercise error")}</h2>
+  <p>${t("No se modificará tu progreso.",
+  "Your progress will not be changed.")}</p>
+  <button onclick="openLesson('${currentLesson.id}')">
+  ${t("Volver","Back")}
+  </button>
+  </div>`;
+  return;
+ }
+
+ app.innerHTML=`
+ <button onclick="openLesson('${currentLesson.id}')">
+ ← ${t("Salir","Exit")}
+ </button>
+
+ <h2>${esc(tr(currentLesson.title))}</h2>
+
+ <small>${t("Pregunta","Question")}
+ ${questionNumber+1}/${total}</small>
+
+ <div class="track">
+ <div class="fill"
+ style="width:${questionNumber/total*100}%"></div>
+ </div>
+
+ <div class="card">
+ <div style="font-size:38px;text-align:center">🤖</div>
+
+ <h2 style="text-align:center">
+ ${esc(tr(question.question))}
+ </h2>
+
+ <div class="grid">
+ ${question.options.map((option,i)=>`
+ <button class="answer" onclick="choose(${i},this)">
+ ${esc(tr(option))}
+ </button>
+ `).join("")}
+ </div>
+
+ <p id="feedback" aria-live="polite"></p>
+
+ ${mode!=="assessment"?`
+ <details>
+ <summary>💡 ${t("Ver ayuda","Show hint")}</summary>
+ <p>${esc(tr(currentLesson.hint))}</p>
+ </details>
+ `:""}
+
+ ${mode==="guided"?`
+ <details>
+ <summary>📖 ${t("Repasar teoría","Review theory")}</summary>
+ <p>${esc(tr(currentLesson.theory))}</p>
+ <p>${esc(tr(currentLesson.example))}</p>
+ </details>
+ `:""}
+
+ <button id="next" class="primary" disabled
+ onclick="questionNumber++;nextQuestion()">
+ ${t("Siguiente","Next")} →
+ </button>
+ </div>`;
+
+ window.scrollTo(0,0);
+}
+
+function choose(index,button){
+ if(answered)return;
+ answered=true;
+
+ const feedback=document.getElementById("feedback");
+ const correct=index===question.correct;
+
+ if(correct){
+ score++;
+ button.style.background="#b8f1cf";
+ feedback.className="good";
+ feedback.textContent=t("¡Correcto! 🎉","Correct! 🎉");
+ }else{
+ button.style.background="#ffd8d8";
+ feedback.className="bad";
+ feedback.textContent=
+ t("Respuesta correcta: ","Correct answer: ")+
+ tr(question.options[question.correct]);
+ }
+
+ const explanation=document.createElement("p");
+ explanation.textContent=tr(question.explanation);
+ feedback.appendChild(explanation);
+
+ document.querySelectorAll(".answer").forEach((b,i)=>{
+ b.disabled=true;
+ if(i===question.correct)b.style.background="#b8f1cf";
+ });
+
+ document.getElementById("next").disabled=false;
+}
+
+function finishPractice(){
+ const percentage=Math.round(score/total*100);
+ const threshold=EDU_SETTINGS.masteryThreshold;
+ const passed=percentage>=threshold;
+
+ if(mode==="assessment"){
+ records[currentLesson.id]=Math.max(
+ records[currentLesson.id]??0,percentage);
+
+ save("edu05-progress",records);
+ }
+
+ app.innerHTML=`
+ <div class="card" style="text-align:center">
+
+ <div style="font-size:65px">
+ ${passed?"🏆":"💪"}
+ </div>
+
+ <h2>${t("Resultados","Results")}</h2>
+
+ <h1>${percentage}%</h1>
+
+ <p>${score}/${total}
+ ${t("respuestas correctas","correct answers")}</p>
+
+ <p>${mode==="assessment"?
+ passed?
+ t("¡Lección dominada!","Lesson mastered!"):
+ t("Repasa e inténtalo nuevamente.",
+ "Review and try again."):
+ t("Práctica completada. Realiza la evaluación para registrar tu dominio.",
+ "Practice completed. Take the assessment to record mastery.")}</p>
+
+ <button class="primary"
+ onclick="startPractice('${mode}')">
+ ${t("Intentar nuevamente","Try again")}
+ </button>
+
+ <button class="secondary"
+ onclick="openLesson('${currentLesson.id}')">
+ ${t("Repasar lección","Review lesson")}
+ </button>
+
+ <button class="secondary"
+ onclick="openLevel(${currentLevel})">
+ ${t("Ver lecciones","View lessons")}
+ </button>
+ </div>`;
+}
+
+function progress(){
+ const lessons=allLessons();
+ const done=lessons.filter(mastered).length;
+
+ app.innerHTML=`
+ <h2>📊 ${t("Mi progreso","My progress")}</h2>
+
+ <div class="card">
+
+ <h2>${done}/${lessons.length}</h2>
+
+ <p>${t("Lecciones dominadas","Mastered lessons")}</p>
+
+ <div class="track">
+ <div class="fill" style="width:${
+ lessons.length?done/lessons.length*100:0}%"></div>
+ </div>
+
+ <small>${t("El progreso se guarda en este dispositivo.",
+ "Progress is stored on this device.")}</small>
+ </div>
+
+ ${lessons.filter(l=>records[l.id]!==undefined).map(l=>`
+ <div class="card">
+ <h3>${esc(tr(l.title))}</h3>
+ <strong>${records[l.id]}%</strong>
+ </div>
+ `).join("")}`;
+}
+
+home();
+</script>
+
+</body>
+</html>
