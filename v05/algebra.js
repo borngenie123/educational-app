@@ -678,6 +678,258 @@ lang=>basicLessons[random(0,basicLessons.length-1)].generator(lang));
 // FIN DEL NIVEL 2
 
 
+// NIVEL 3: ÁLGEBRA INTERMEDIA
+
+add("two-step",3,
+B("Ecuaciones de dos pasos","Two-Step Equations"),
+B("Una ecuación de dos pasos requiere dos operaciones para dejar la variable sola. Primero eliminamos la suma o la resta y después la multiplicación o división.","A two-step equation requires two operations to isolate the variable. First undo addition or subtraction, then multiplication or division."),
+"3x + 5 = 20",
+[
+B("Restamos 5 en ambos lados.","Subtract 5 from both sides."),
+B("3x = 15","3x = 15"),
+B("Dividimos ambos lados entre 3.","Divide both sides by 3."),
+B("x = 5","x = 5"),
+B("Comprobamos: 3 × 5 + 5 = 20.","Check: 3 × 5 + 5 = 20."),
+B("Segundo ejemplo: 2x + 4 = 12. Entonces x = 4.","Second example: 2x + 4 = 12. Therefore x = 4.")
+],
+B("Elimina primero el número que se suma o resta.","First undo addition or subtraction."),
+lang=>{
+const a=random(2,9),b=random(1,15),x=random(1,12);
+const c=a*x+b;
+return numeric(
+`${a}x + ${b} = ${c}`,
+x,
+`${a}x = ${c} − ${b} = ${a*x}; x = ${a*x} ÷ ${a} = ${x}`);
+});
+
+add("negative-equations",3,
+B("Ecuaciones con números negativos","Equations with Negative Numbers"),
+B("Las ecuaciones pueden tener números negativos. Recuerda que al dividir dos números con signos diferentes obtenemos un resultado negativo. Si tienen el mismo signo, el resultado es positivo.","Equations can contain negative numbers. Dividing numbers with different signs gives a negative result. Equal signs give a positive result."),
+"−3x + 2 = 14",
+[
+B("Restamos 2 en ambos lados.","Subtract 2 from both sides."),
+B("−3x = 12","−3x = 12"),
+B("Dividimos entre −3.","Divide by −3."),
+B("x = −4","x = −4"),
+B("Comprobamos: −3 × (−4) + 2 = 14.","Check: −3 × (−4) + 2 = 14."),
+B("Segundo ejemplo: −2x = −10. Entonces x = 5.","Second example: −2x = −10. Therefore x = 5.")
+],
+B("Presta atención a los signos.","Pay attention to the signs."),
+lang=>{
+const a=random(2,9),b=random(1,10);
+const x=random(1,10)*(random(0,1)?1:-1);
+const c=-a*x+b;
+return numeric(
+`−${a}x + ${b} = ${c}`,
+x,
+`−${a}x = ${c} − ${b} = ${-a*x}; x = ${-a*x} ÷ (−${a}) = ${x}`);
+});
+
+add("parentheses-equations",3,
+B("Ecuaciones con paréntesis","Equations with Parentheses"),
+B("Cuando un número multiplica una expresión entre paréntesis, podemos aplicar la propiedad distributiva. Multiplicamos cada término dentro del paréntesis y luego resolvemos la ecuación.","When a number multiplies an expression in parentheses, we can distribute it to every term and then solve the equation."),
+"3(x + 2) = 21",
+[
+B("Aplicamos la propiedad distributiva.","Apply the distributive property."),
+B("3x + 6 = 21","3x + 6 = 21"),
+B("Restamos 6 en ambos lados.","Subtract 6 from both sides."),
+B("3x = 15","3x = 15"),
+B("x = 5","x = 5"),
+B("Segundo ejemplo: 2(x + 3) = 14. Entonces x = 4.","Second example: 2(x + 3) = 14. Therefore x = 4.")
+],
+B("Multiplica cada término dentro del paréntesis.","Multiply every term inside the parentheses."),
+lang=>{
+const a=random(2,8),b=random(1,9),x=random(1,12);
+const c=a*(x+b);
+return numeric(
+`${a}(x + ${b}) = ${c}`,
+x,
+`${a}x + ${a*b} = ${c}; ${a}x = ${a*x}; x = ${x}`);
+});
+
+add("both-sides",3,
+B("Variables en ambos lados","Variables on Both Sides"),
+B("Cuando la variable aparece en ambos lados de una ecuación, podemos restar el mismo término en ambos lados para reunir las variables en un solo lado.","When a variable appears on both sides, subtract the same variable term from both sides to collect the variables on one side."),
+"5x + 2 = 2x + 14",
+[
+B("Restamos 2x en ambos lados.","Subtract 2x from both sides."),
+B("3x + 2 = 14","3x + 2 = 14"),
+B("Restamos 2 en ambos lados.","Subtract 2 from both sides."),
+B("3x = 12","3x = 12"),
+B("x = 4","x = 4"),
+B("Segundo ejemplo: 4x = x + 9. Entonces x = 3.","Second example: 4x = x + 9. Therefore x = 3.")
+],
+B("Reúne las variables en un solo lado.","Collect the variables on one side."),
+lang=>{
+const b=random(1,5),a=b+random(1,5);
+const x=random(1,10),c=random(1,10);
+const d=(a-b)*x+c;
+return numeric(
+`${a}x + ${c} = ${b}x + ${d}`,
+x,
+`${a-b}x + ${c} = ${d}; ${a-b}x = ${d-c}; x = ${x}`);
+});
+
+add("simplify-expressions",3,
+B("Simplificación de expresiones","Simplifying Expressions"),
+B("Simplificar una expresión significa escribirla de una manera equivalente y más sencilla. Combinamos los términos semejantes y las constantes por separado.","Simplifying means writing an equivalent expression in a simpler form. Combine like terms and constants separately."),
+"3x + 4 + 2x + 5",
+[
+B("Reunimos los términos con x.","Collect the x terms."),
+B("3x + 2x = 5x","3x + 2x = 5x"),
+B("Sumamos las constantes: 4 + 5 = 9.","Add the constants: 4 + 5 = 9."),
+B("Resultado: 5x + 9.","Result: 5x + 9."),
+B("Segundo ejemplo: 7x + 2 − 3x = 4x + 2.","Second example: 7x + 2 − 3x = 4x + 2.")
+],
+B("Combina las variables y las constantes por separado.","Combine variables and constants separately."),
+lang=>{
+const a=random(2,9),b=random(2,9);
+const c=random(1,10),d=random(1,10);
+const answer=`${a+b}x + ${c+d}`;
+const options=shuffle([
+answer,
+`${a+b+1}x + ${c+d}`,
+`${a+b}x + ${c+d+1}`,
+`${a+b}x + ${c}`
+]);
+return {
+question:`${a}x + ${c} + ${b}x + ${d} = ?`,
+options,
+answer,
+correct:options.indexOf(answer),
+explanation:`(${a} + ${b})x + (${c} + ${d}) = ${answer}`
+};
+});
+
+add("fraction-equations",3,
+B("Ecuaciones con fracciones","Equations with Fractions"),
+B("Podemos eliminar una división multiplicando ambos lados de la ecuación por el denominador. Si hay una suma o resta fuera de la fracción, podemos eliminarla primero.","We can undo division by multiplying both sides by the denominator. Addition or subtraction outside the fraction can be undone first."),
+"x/3 + 2 = 6",
+[
+B("Restamos 2 en ambos lados.","Subtract 2 from both sides."),
+B("x/3 = 4","x/3 = 4"),
+B("Multiplicamos ambos lados por 3.","Multiply both sides by 3."),
+B("x = 12","x = 12"),
+B("Segundo ejemplo: x/5 = 3. Entonces x = 15.","Second example: x/5 = 3. Therefore x = 15.")
+],
+B("Multiplica por el denominador para eliminar la división.","Multiply by the denominator to undo division."),
+lang=>{
+const a=random(2,9),b=random(1,10),q=random(1,12);
+return numeric(
+`x/${a} + ${b} = ${q+b}`,
+a*q,
+`x/${a} = ${q+b} − ${b} = ${q}; x = ${q} × ${a} = ${a*q}`);
+});
+
+add("decimal-equations",3,
+B("Ecuaciones con decimales","Equations with Decimals"),
+B("Las ecuaciones con decimales siguen las mismas reglas que las ecuaciones con números enteros. Podemos multiplicar ambos lados por 10 para eliminar un lugar decimal.","Decimal equations follow the same rules as integer equations. Multiply both sides by 10 to remove one decimal place."),
+"0.5x = 4",
+[
+B("Multiplicamos ambos lados por 10.","Multiply both sides by 10."),
+B("5x = 40","5x = 40"),
+B("Dividimos entre 5.","Divide by 5."),
+B("x = 8","x = 8"),
+B("Segundo ejemplo: 0.2x = 3. Entonces x = 15.","Second example: 0.2x = 3. Therefore x = 15.")
+],
+B("Puedes convertir los decimales en números enteros multiplicando ambos lados por 10.","Multiply both sides by 10 to convert tenths into integers."),
+lang=>{
+const a=random(1,9),x=random(2,15);
+const coefficient=(a/10).toFixed(1);
+const result=(a*x/10).toFixed(1);
+return numeric(
+`${coefficient}x = ${result}`,
+x,
+`${a}x = ${a*x}; x = ${a*x} ÷ ${a} = ${x}`);
+});
+
+add("inequalities",3,
+B("Introducción a las desigualdades","Introduction to Inequalities"),
+B("Una desigualdad compara cantidades. El símbolo > significa mayor que y el símbolo < significa menor que. Podemos sumar o restar la misma cantidad en ambos lados sin cambiar el sentido de la desigualdad. Si multiplicamos o dividimos por un número negativo, invertimos el símbolo.","An inequality compares quantities. The > symbol means greater than and < means less than. Adding or subtracting the same amount preserves the inequality. Multiplying or dividing by a negative number reverses its direction."),
+"x + 3 > 8",
+[
+B("Restamos 3 en ambos lados.","Subtract 3 from both sides."),
+B("x > 5","x > 5"),
+B("Cualquier número mayor que 5 es una solución.","Any number greater than 5 is a solution."),
+B("Segundo ejemplo: −2x > 6.","Second example: −2x > 6."),
+B("Dividimos entre −2 e invertimos el símbolo: x < −3.","Divide by −2 and reverse the symbol: x < −3.")
+],
+B("Recuerda invertir el símbolo al dividir por un número negativo.","Reverse the inequality when dividing by a negative number."),
+lang=>{
+const a=random(1,9),b=random(1,12);
+const negative=random(0,1)===1;
+const sign=random(0,1)?">":"<";
+const reverse=sign===">"?"<":">";
+const answer=negative?`x ${reverse} ${-b}`:`x ${sign} ${b}`;
+const options=shuffle(negative?[
+answer,
+`x ${sign} ${-b}`,
+`x ${reverse} ${b}`,
+`x ${sign} ${b}`
+]:[
+answer,
+`x ${reverse} ${b}`,
+`x ${sign} ${b+1}`,
+`x ${sign} ${b-1}`
+]);
+return {
+question:negative?`−${a}x ${sign} ${a*b}`:`x + ${a} ${sign} ${a+b}`,
+options,
+answer,
+correct:options.indexOf(answer),
+explanation:negative
+?(lang==="en"?"Divide by a negative number and reverse the symbol: ":"Divide entre un número negativo e invierte el símbolo: ")+answer
+:(lang==="en"?`Subtract ${a}: `:`Resta ${a}: `)+answer
+};
+});
+
+add("word-problems",3,
+B("Problemas de la vida cotidiana","Real-Life Word Problems"),
+B("El álgebra nos ayuda a resolver problemas cotidianos. Representamos la cantidad desconocida con una variable, construimos una ecuación y encontramos su valor.","Algebra helps solve everyday problems. Represent the unknown amount with a variable, build an equation and solve it."),
+"3x + 5 = 20",
+[
+B("Compramos 3 artículos del mismo precio y pagamos $5 de envío.","We buy 3 equally priced items and pay $5 for shipping."),
+B("El total es $20.","The total is $20."),
+B("3x + 5 = 20","3x + 5 = 20"),
+B("3x = 15","3x = 15"),
+B("Cada artículo cuesta $5.","Each item costs $5."),
+B("Segundo ejemplo: 4 artículos cuestan $24. Cada uno cuesta $6.","Second example: 4 items cost $24. Each costs $6.")
+],
+B("Representa el precio desconocido con x.","Represent the unknown price with x."),
+lang=>{
+const a=random(2,6),b=random(2,10),x=random(3,20);
+const total=a*x+b;
+return numeric(
+lang==="en"
+?`${a} equally priced items plus $${b} shipping cost $${total}. What is the price of each item in dollars?`
+:`${a} artículos del mismo precio más $${b} de envío cuestan $${total}. ¿Cuánto cuesta cada artículo en dólares?`,
+x,
+`${a}x + ${b} = ${total}; ${a}x = ${a*x}; x = $${x}`);
+});
+
+const intermediateLessons=lessons.filter(l=>l.level===3);
+
+add("intermediate-test",3,
+B("Evaluación de álgebra intermedia","Intermediate Algebra Assessment"),
+B("Esta evaluación repasa las nueve lecciones del tercer nivel. Identifica el tipo de problema y utiliza el procedimiento correspondiente. Comprueba tus resultados cuando sea posible.","This assessment reviews the nine lessons in level three. Identify the type of problem and apply the appropriate procedure. Check your results whenever possible."),
+"4x + 3 = 2x + 15",
+[
+B("Restamos 2x en ambos lados.","Subtract 2x from both sides."),
+B("2x + 3 = 15","2x + 3 = 15"),
+B("Restamos 3 en ambos lados.","Subtract 3 from both sides."),
+B("2x = 12","2x = 12"),
+B("x = 6","x = 6"),
+B("Comprobamos: 27 = 27.","Check: 27 = 27."),
+B("Segundo ejemplo: 2(x + 4) = 18. Entonces x = 5.","Second example: 2(x + 4) = 18. Therefore x = 5.")
+],
+B("Identifica el procedimiento antes de comenzar.","Identify the procedure before starting."),
+lang=>intermediateLessons[
+random(0,intermediateLessons.length-1)
+].generator(lang));
+
+// FIN DEL NIVEL 3
+
+
 window.EDU_ALGEBRA_LESSONS=lessons;
 
 })();
