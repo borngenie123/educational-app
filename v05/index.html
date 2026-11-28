@@ -24,7 +24,7 @@ header h1{margin:12px 0}
 main{
  max-width:900px;
  margin:auto;
- padding:18px 16px 90px;
+ padding:18px 16px 100px;
 }
 button{
  font:inherit;
@@ -76,6 +76,7 @@ button:disabled{
  width:100%;
  margin:6px 0;
  min-height:52px;
+ overflow-wrap:anywhere;
 }
 .example{
  background:#eef0ff;
@@ -83,6 +84,7 @@ button:disabled{
  font-size:24px;
  text-align:center;
  border-radius:14px;
+ overflow-wrap:anywhere;
 }
 .track{
  background:#e1e4f0;
@@ -94,6 +96,7 @@ button:disabled{
 .fill{
  background:#22a66f;
  height:100%;
+ transition:width .2s;
 }
 small{
  display:block;
@@ -109,7 +112,9 @@ nav{
  justify-content:space-around;
  background:white;
  padding:10px;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom));
  box-shadow:0 -4px 18px #0001;
+ z-index:100;
 }
 nav button{
  background:white;
@@ -117,6 +122,86 @@ nav button{
 }
 .good{color:#168451}
 .bad{color:#c62828}
+
+/* PANTALLA DE EJERCICIOS */
+
+body.practicing header{
+ display:none;
+}
+body.practicing main{
+ padding-top:12px;
+}
+.practice-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.practice-title{
+ font-size:18px;
+ margin:12px 0 8px;
+}
+.practice-card{
+ padding:16px;
+ margin:10px 0;
+}
+.practice-question{
+ text-align:center;
+ font-size:24px;
+ line-height:1.4;
+ margin:12px 0 18px;
+ overflow-wrap:anywhere;
+}
+.practice-card .grid{
+ gap:8px;
+}
+.practice-card .answer{
+ margin:0;
+ min-height:54px;
+}
+.practice-robot{
+ font-size:28px;
+ text-align:center;
+}
+.feedback{
+ margin-top:12px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.feedback:empty{
+ display:none;
+}
+.feedback.good{
+ background:#e8f8ef;
+ padding:12px;
+ border-radius:12px;
+}
+.feedback.bad{
+ background:#fff0f0;
+ padding:12px;
+ border-radius:12px;
+}
+.explanation{
+ margin-top:8px;
+ font-size:16px;
+}
+.next-button{
+ min-height:54px;
+ font-size:17px;
+}
+details{
+ margin-top:14px;
+}
+summary{
+ cursor:pointer;
+ font-weight:bold;
+}
+@media(max-width:380px){
+ main{padding-left:12px;padding-right:12px}
+ .practice-question{font-size:21px}
+ .practice-card{padding:12px}
+ .practice-card .answer{padding:10px}
+}
 </style>
 </head>
 
@@ -194,6 +279,14 @@ function esc(value){
  .replace(/'/g,"&#39;");
 }
 
+function normalScreen(){
+ document.body.classList.remove("practicing");
+}
+
+function practiceScreen(){
+ document.body.classList.add("practicing");
+}
+
 function setLang(value){
  lang=value;
  save("edu05-language",lang);
@@ -239,6 +332,7 @@ function levelComplete(courseId,level){
 }
 
 function home(){
+ normalScreen();
  updateHeader();
 
  if(!window.EDU_SUBJECTS||!window.EDU_ALGEBRA_LESSONS){
@@ -256,7 +350,7 @@ function home(){
  <h2>${t("Tu aventura educativa","Your learning adventure")}</h2>
  <p>${t("Aprende, practica y demuestra tu dominio.",
  "Learn, practice and demonstrate mastery.")}</p>
- <strong>🏆 ${Object.values(records).filter(v=>v>=90).length}
+ <strong>🏆 ${allLessons().filter(mastered).length}
  ${t("lecciones dominadas","mastered lessons")}</strong>
  </div>
 
@@ -279,6 +373,8 @@ function home(){
 }
 
 function openSubject(id){
+ normalScreen();
+
  const subject=getEduSubject(id);
  if(!subject)return home();
 
@@ -304,6 +400,8 @@ function openSubject(id){
 }
 
 function openCourse(id){
+ normalScreen();
+
  currentCourse=getEduCourse(id);
  if(!currentCourse)return home();
 
@@ -352,7 +450,11 @@ function openCourse(id){
 }
 
 function openLevel(level){
+ normalScreen();
+
  currentLevel=level;
+
+ if(!currentCourse)return home();
 
  if(level>1&&!levelComplete(currentCourse.id,level-1))
  return openCourse(currentCourse.id);
@@ -368,6 +470,7 @@ function openLevel(level){
 
  ${lessons.map((lesson,i)=>{
  const unlocked=i===0||mastered(lessons[i-1]);
+
  return `
  <div class="card">
  <small>${t("Lección","Lesson")} ${i+1}</small>
@@ -392,11 +495,17 @@ function openLevel(level){
 }
 
 function openLesson(id){
+ normalScreen();
+
  currentLesson=allLessons().find(l=>l.id===id);
  if(!currentLesson)return;
 
  currentCourse=getEduCourse(currentLesson.course);
  currentLevel=currentLesson.level;
+
+ if(currentLevel>1&&
+ !levelComplete(currentLesson.course,currentLevel-1))
+ return openCourse(currentLesson.course);
 
  const list=courseLessons(currentLesson.course,currentLevel);
  const position=list.findIndex(l=>l.id===id);
@@ -449,14 +558,16 @@ function openLesson(id){
  ${t("Evaluación","Assessment")}
  </button>
 
- <small>${t("Dominio requerido: 90%",
- "Required mastery: 90%")}</small>
+ <small>${t("Dominio requerido:","Required mastery:")}
+ ${EDU_SETTINGS.masteryThreshold}%</small>
  </div>`;
 
  window.scrollTo(0,0);
 }
 
 function startPractice(value){
+ if(!currentLesson)return;
+
  mode=value;
 
  total=mode==="guided"?
@@ -467,6 +578,8 @@ function startPractice(value){
 
  questionNumber=0;
  score=0;
+
+ practiceScreen();
  nextQuestion();
 }
 
@@ -474,6 +587,7 @@ function nextQuestion(){
  if(questionNumber>=total)
  return finishPractice();
 
+ practiceScreen();
  answered=false;
 
  try{
@@ -499,28 +613,42 @@ function nextQuestion(){
   ${t("Volver","Back")}
   </button>
   </div>`;
+
+  window.scrollTo(0,0);
   return;
  }
 
  app.innerHTML=`
+ <section id="practiceScreen">
+
+ <div class="practice-top">
+
  <button onclick="openLesson('${currentLesson.id}')">
  ← ${t("Salir","Exit")}
  </button>
 
- <h2>${esc(tr(currentLesson.title))}</h2>
+ <strong>
+ ${t("Ejercicio","Exercise")}
+ ${questionNumber+1}/${total}
+ </strong>
 
- <small>${t("Pregunta","Question")}
- ${questionNumber+1}/${total}</small>
-
- <div class="track">
- <div class="fill"
- style="width:${questionNumber/total*100}%"></div>
  </div>
 
- <div class="card">
- <div style="font-size:38px;text-align:center">🤖</div>
+ <h3 class="practice-title">
+ ${esc(tr(currentLesson.title))}
+ </h3>
 
- <h2 style="text-align:center">
+ <div class="track">
+ <div id="practiceFill" class="fill"
+ style="width:${questionNumber/total*100}%">
+ </div>
+ </div>
+
+ <div class="card practice-card">
+
+ <div class="practice-robot">🤖</div>
+
+ <h2 class="practice-question">
  ${esc(tr(question.question))}
  </h2>
 
@@ -532,7 +660,19 @@ function nextQuestion(){
  `).join("")}
  </div>
 
- <p id="feedback" aria-live="polite"></p>
+ <div id="feedback"
+ class="feedback"
+ role="status"
+ aria-live="polite"></div>
+
+ <button id="next"
+ class="primary next-button"
+ disabled
+ onclick="advanceQuestion()">
+ ${questionNumber+1===total
+ ?t("Ver resultados","View results")
+ :t("Siguiente ejercicio","Next exercise")} →
+ </button>
 
  ${mode!=="assessment"?`
  <details>
@@ -549,13 +689,21 @@ function nextQuestion(){
  </details>
  `:""}
 
- <button id="next" class="primary" disabled
- onclick="questionNumber++;nextQuestion()">
- ${t("Siguiente","Next")} →
- </button>
- </div>`;
+ </div>
+ </section>`;
 
  window.scrollTo(0,0);
+}
+
+function advanceQuestion(){
+ if(!answered)return;
+
+ const next=document.getElementById("next");
+ if(next)next.disabled=true;
+
+ answered=false;
+ questionNumber++;
+ nextQuestion();
 }
 
 function choose(index,button){
@@ -568,29 +716,62 @@ function choose(index,button){
  if(correct){
  score++;
  button.style.background="#b8f1cf";
- feedback.className="good";
- feedback.textContent=t("¡Correcto! 🎉","Correct! 🎉");
+ feedback.className="feedback good";
+ feedback.textContent=t(
+ "¡Correcto! 🎉",
+ "Correct! 🎉"
+ );
  }else{
  button.style.background="#ffd8d8";
- feedback.className="bad";
+ feedback.className="feedback bad";
  feedback.textContent=
  t("Respuesta correcta: ","Correct answer: ")+
  tr(question.options[question.correct]);
  }
 
- const explanation=document.createElement("p");
+ const explanation=document.createElement("div");
+ explanation.className="explanation";
  explanation.textContent=tr(question.explanation);
  feedback.appendChild(explanation);
 
  document.querySelectorAll(".answer").forEach((b,i)=>{
  b.disabled=true;
- if(i===question.correct)b.style.background="#b8f1cf";
+ b.style.opacity="1";
+
+ if(i===question.correct){
+ b.style.background="#b8f1cf";
+ }
  });
 
- document.getElementById("next").disabled=false;
+ document.getElementById("practiceFill")
+ .style.width=`${(questionNumber+1)/total*100}%`;
+
+ const next=document.getElementById("next");
+ next.disabled=false;
+
+ requestAnimationFrame(()=>{
+ if(!next.isConnected)return;
+
+ const nav=document.querySelector("nav");
+
+ const bottom=nav
+ ?nav.getBoundingClientRect().top
+ :window.innerHeight;
+
+ const rect=next.getBoundingClientRect();
+
+ if(rect.bottom>bottom-12){
+ window.scrollBy({
+ top:rect.bottom-bottom+12,
+ behavior:"smooth"
+ });
+ }
+ });
 }
 
 function finishPractice(){
+ practiceScreen();
+
  const percentage=Math.round(score/total*100);
  const threshold=EDU_SETTINGS.masteryThreshold;
  const passed=percentage>=threshold;
@@ -639,9 +820,13 @@ function finishPractice(){
  ${t("Ver lecciones","View lessons")}
  </button>
  </div>`;
+
+ window.scrollTo(0,0);
 }
 
 function progress(){
+ normalScreen();
+
  const lessons=allLessons();
  const done=lessons.filter(mastered).length;
 
@@ -669,6 +854,8 @@ function progress(){
  <strong>${records[l.id]}%</strong>
  </div>
  `).join("")}`;
+
+ window.scrollTo(0,0);
 }
 
 home();
