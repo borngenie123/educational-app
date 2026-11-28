@@ -312,3 +312,204 @@ home();
 </script>
 </body>
 </html>
+
+<style>
+body.quiz-mode header,
+body.quiz-mode nav {
+ display:none !important;
+}
+
+body.quiz-mode {
+ overflow:hidden;
+}
+
+body.quiz-mode main {
+ height:100vh;
+ height:100dvh;
+ max-width:650px;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ overflow-y:auto;
+}
+
+.quiz-top {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ font-size:14px;
+}
+
+.quiz-top button {
+ padding:8px 12px;
+ background:#e8e7fa;
+ color:#202c50;
+}
+
+.quiz-title {
+ font-size:18px;
+ margin:12px 0 4px;
+}
+
+.quiz-card {
+ background:white;
+ border-radius:22px;
+ padding:16px;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-evenly;
+ gap:8px;
+}
+
+.quiz-question {
+ text-align:center;
+ font-size:clamp(20px,5vw,30px);
+ margin:8px 0;
+}
+
+.quiz-answers {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+
+.quiz-answers .answer {
+ margin:0;
+ min-height:54px;
+ padding:12px 8px;
+ overflow-wrap:anywhere;
+ font-size:clamp(16px,4vw,22px);
+}
+
+.quiz-feedback {
+ min-height:24px;
+ text-align:center;
+ margin:4px 0;
+ font-weight:bold;
+}
+
+.quiz-next {
+ position:sticky;
+ bottom:0;
+ background:#f3f5ff;
+ padding:8px 0;
+}
+
+.quiz-next button {
+ margin:0;
+ min-height:48px;
+}
+
+.quiz-next button:disabled {
+ opacity:.45;
+ cursor:default;
+}
+
+@media(max-height:550px) {
+ .quiz-card {
+  padding:10px;
+  gap:4px;
+ }
+ .quiz-mascot {
+  display:none;
+ }
+ .quiz-answers .answer {
+  min-height:40px;
+  padding:8px;
+ }
+ .quiz-title {
+  margin:4px 0;
+ }
+}
+</style>
+
+<script>
+const originalHome=home;
+home=function(){
+ document.body.classList.remove('quiz-mode');
+ originalHome();
+};
+
+const originalShowQuestion=showQuestion;
+
+showQuestion=function(){
+ if(index>=quiz.length){
+  document.body.classList.remove('quiz-mode');
+  originalShowQuestion();
+  window.scrollTo(0,0);
+  return;
+ }
+
+ document.body.classList.add('quiz-mode');
+ locked=false;
+
+ const q=quiz[index];
+
+ screen.innerHTML=`
+ <div class="quiz-top">
+ <button onclick="home()">← ${t('Salir','Exit')}</button>
+ <strong id="quizPoints">⭐ ${points}</strong>
+ </div>
+
+ <h2 class="quiz-title">
+ ${t(categories[category][1],categories[category][2])}
+ </h2>
+
+ <small>
+ ${t('Pregunta','Question')}
+ ${index+1}/${quiz.length}
+ </small>
+
+ <div class="track">
+ <div class="fill"
+ style="width:${index/quiz.length*100}%">
+ </div>
+ </div>
+
+ <div class="quiz-card">
+ <div class="quiz-mascot"
+ style="text-align:center;font-size:38px">
+ 🤖
+ </div>
+
+ <h2 class="quiz-question">${q[0]}</h2>
+
+ <div class="quiz-answers">
+ ${q[1].map((a,i)=>`
+ <button class="answer"
+ onclick="answer(${i},this)">
+ ${a}
+ </button>`).join('')}
+ </div>
+
+ <p id="feedback" class="quiz-feedback"
+ aria-live="polite"></p>
+ </div>
+
+ <div class="quiz-next">
+ <button class="primary" id="next"
+ disabled
+ onclick="index++;showQuestion()">
+ ${t('Siguiente','Next')} →
+ </button>
+ </div>`;
+
+ window.scrollTo(0,0);
+ screen.scrollTop=0;
+};
+
+const originalAnswer=answer;
+
+answer=function(i,button){
+ originalAnswer(i,button);
+
+ if(locked){
+  document.getElementById('next').disabled=false;
+
+  document.getElementById('quizPoints')
+  .textContent='⭐ '+points;
+ }
+};
+</script>
