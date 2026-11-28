@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b50">
+<title>Educational App</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6fc;
+ color:#172b50;
+}
+header{
+ background:linear-gradient(135deg,#172b50,#5145b5);
+ color:white;
+ padding:28px 20px;
+ border-radius:0 0 30px 30px;
+}
+h1{margin:12px 0;font-size:30px}
+button{
+ border:0;
+ border-radius:14px;
+ padding:14px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.languages button{
+ background:white;
+ color:#172b50;
+ margin-right:6px;
+}
+main{
+ max-width:850px;
+ margin:auto;
+ padding:20px 16px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.category{
+ min-height:140px;
+ text-align:left;
+ color:#172b50;
+ box-shadow:0 4px 10px #0000000c;
+}
+.emoji{
+ display:block;
+ font-size:38px;
+ margin-bottom:12px;
+}
+.panel{
+ background:white;
+ border-radius:22px;
+ padding:22px;
+ box-shadow:0 5px 20px #00000010;
+}
+.primary{
+ background:#5145b5;
+ color:white;
+ width:100%;
+ margin-top:12px;
+}
+.answer{
+ background:#edf0ff;
+ color:#172b50;
+ width:100%;
+ margin:6px 0;
+}
+.answer:disabled{opacity:.75}
+.score{
+ background:#fff1c4;
+ padding:14px;
+ border-radius:15px;
+ margin-bottom:20px;
+ font-weight:bold;
+}
+canvas{
+ width:100%;
+ background:white;
+ border:2px dashed #aab5ce;
+ border-radius:12px;
+ touch-action:none;
+}
+footer{
+ text-align:center;
+ padding:24px;
+ color:#68738b;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+<header>
+ <small id="tagline"></small>
+ <h1>🚀 <span id="brand"></span></h1>
+ <p id="welcome"></p>
+ <div class="languages">
+ <button onclick="language('es')">Español</button>
+ <button onclick="language('en')">English</button>
+ </div>
+</header>
+<main>
+ <div class="score" id="score"></div>
+ <div id="screen"></div>
+</main>
+<footer>Educational App · Version 0.1</footer>
+<script>
+let lang='es';
+let points=0;
+try{
+ points=Number(localStorage.getItem('points'))||0;
+}catch(e){}
+let current=0;
+let questionIndex=0;
+
+const categories=[
+ ['🔢','Matemáticas','Mathematics','#dcecff'],
+ ['📚','Lectura y escritura','Reading and Writing','#ffe6d2'],
+ ['🧩','Lógica','Logic','#e8dfff'],
+ ['🎨','Colorear','Coloring','#ffe0ed'],
+ ['🔬','Ciencias','Science','#d9f2df'],
+ ['🌎','Conocimiento general','General Knowledge','#fff0bc']
+];
+
+const questions={
+ es:{
+ 0:[
+ ['5 + 3 = ?', ['6','8','9'],1],
+ ['12 - 4 = ?', ['8','6','10'],0],
+ ['3 × 4 = ?', ['7','12','14'],1],
+ ['20 ÷ 5 = ?', ['5','10','4'],2],
+ ['7 + ? = 15',['8','9','6'],0]
+ ],
+ 1:[
+ ['¿Cuál es una vocal?',['B','A','T'],1],
+ ['¿Cuál es un animal?',['Mesa','Perro','Silla'],1],
+ ['¿Cuál está escrito correctamente?',['Casa','Kasa','Caza (hogar)'],0]
+ ],
+ 2:[
+ ['2, 4, 6, ¿qué sigue?',['7','8','10'],1],
+ ['¿Cuál es diferente?',['Círculo','Círculo','Triángulo'],2],
+ ['1, 3, 5, ¿qué sigue?',['7','8','9'],0]
+ ],
+ 4:[
+ ['¿Qué necesitan las plantas para realizar la fotosíntesis?',['Luz','Plástico','Arena solamente'],0],
+ ['¿Qué órgano bombea la sangre?',['Pulmón','Corazón','Estómago'],1],
+ ['¿En qué planeta vivimos?',['Marte','Venus','Tierra'],2]
+ ],
+ 5:[
+ ['¿Cuántos días tiene una semana?',['5','7','10'],1],
+ ['¿Cuántos meses tiene un año?',['10','12','14'],1],
+ ['¿Cuántas horas tiene un día?',['24','12','30'],0]
+ ]
+ },
+ en:{
+ 0:[
+ ['5 + 3 = ?', ['6','8','9'],1],
+ ['12 - 4 = ?', ['8','6','10'],0],
+ ['3 × 4 = ?', ['7','12','14'],1],
+ ['20 ÷ 5 = ?', ['5','10','4'],2],
+ ['7 + ? = 15',['8','9','6'],0]
+ ],
+ 1:[
+ ['Which is a vowel?',['B','A','T'],1],
+ ['Which is an animal?',['Table','Dog','Chair'],1],
+ ['Which is spelled correctly?',['House','Hous','Howse'],0]
+ ],
+ 2:[
+ ['2, 4, 6, what comes next?',['7','8','10'],1],
+ ['Which is different?',['Circle','Circle','Triangle'],2],
+ ['1, 3, 5, what comes next?',['7','8','9'],0]
+ ],
+ 4:[
+ ['What do plants need for photosynthesis?',['Light','Plastic','Only sand'],0],
+ ['Which organ pumps blood?',['Lung','Heart','Stomach'],1],
+ ['Which planet do we live on?',['Mars','Venus','Earth'],2]
+ ],
+ 5:[
+ ['How many days are in a week?',['5','7','10'],1],
+ ['How many months are in a year?',['10','12','14'],1],
+ ['How many hours are in a day?',['24','12','30'],0]
+ ]
+ }
+};
+
+function t(es,en){
+ return lang==='es'?es:en;
+}
+
+function language(value){
+ lang=value;
+ document.documentElement.lang=lang;
+ home();
+}
+
+function updateScore(){
+ document.getElementById('score').textContent=
+ '⭐ '+t('Mis puntos: ','My points: ')+points;
+}
+
+function home(){
+ document.getElementById('tagline').textContent=
+ t('APRENDE · JUEGA · DESCUBRE','LEARN · PLAY · DISCOVER');
+ document.getElementById('brand').textContent=
+ t('Pequeños Genios','Little Geniuses');
+ document.getElementById('welcome').textContent=
+ t('¡Cada día una nueva aventura!','A new adventure every day!');
+ updateScore();
+ document.getElementById('screen').innerHTML=
+ '<h2>'+t('Explora y aprende','Explore and learn')+
+ '</h2><div class="grid">'+
+ categories.map((c,i)=>
+ `<button class="category" style="background:${c[3]}" onclick="openCategory(${i})">
+ <span class="emoji">${c[0]}</span>
+ ${t(c[1],c[2])}</button>`
+ ).join('')+'</div>';
+}
+
+function openCategory(i){
+ current=i;
+ questionIndex=0;
+ if(i===3){coloring();return;}
+ showQuestion();
+}
+
+function showQuestion(){
+ const list=questions[lang][current];
+ if(questionIndex>=list.length){
+ document.getElementById('screen').innerHTML=
+ `<div class="panel">
+ <h1>🏆</h1>
+ <h2>${t('¡Actividad completada!','Activity completed!')}</h2>
+ <button class="primary" onclick="home()">${t('Volver al inicio','Back home')}</button>
+ </div>`;
+ return;
+ }
+ const q=list[questionIndex];
+ document.getElementById('screen').innerHTML=
+ `<button onclick="home()">← ${t('Inicio','Home')}</button>
+ <h2>${t(categories[current][1],categories[current][2])}</h2>
+ <div class="panel">
+ <small>${questionIndex+1} / ${list.length}</small>
+ <h2>${q[0]}</h2>
+ ${q[1].map((a,i)=>
+ `<button class="answer" onclick="checkAnswer(${i})">${a}</button>`
+ ).join('')}
+ <p id="feedback" aria-live="polite"></p>
+ <button class="primary" id="next" hidden onclick="nextQuestion()">
+ ${t('Siguiente','Next')}</button>
+ </div>`;
+}
+
+function checkAnswer(i){
+ const q=questions[lang][current][questionIndex];
+ const feedback=document.getElementById('feedback');
+ if(i===q[2]){
+ points+=10;
+ try{localStorage.setItem('points',points)}catch(e){}
+ updateScore();
+ feedback.textContent=t('🎉 ¡Correcto! +10 puntos','🎉 Correct! +10 points');
+ feedback.style.color='#16803c';
+ document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+ document.getElementById('next').hidden=false;
+ }else{
+ feedback.textContent=t('Inténtalo otra vez.','Try again.');
+ feedback.style.color='#b45309';
+ }
+}
+
+function nextQuestion(){
+ questionIndex++;
+ showQuestion();
+}
+
+function coloring(){
+ document.getElementById('screen').innerHTML=
+ `<button onclick="home()">← ${t('Inicio','Home')}</button>
+ <h2>🎨 ${t('Colorea y crea','Color and create')}</h2>
+ <div class="panel">
+ <input type="color" id="paint" value="#5145b5">
+ <canvas id="canvas" width="600" height="650"></canvas>
+ <button class="primary" onclick="coloring()">${t('Empezar de nuevo','Start again')}</button>
+ </div>`;
+ const c=document.getElementById('canvas');
+ const ctx=c.getContext('2d');
+ ctx.lineWidth=4;
+ ctx.strokeStyle='#172b50';
+ ctx.beginPath();
+ ctx.arc(300,300,150,0,Math.PI*2);
+ ctx.stroke();
+ ctx.beginPath();
+ ctx.arc(250,270,15,0,Math.PI*2);
+ ctx.arc(350,270,15,0,Math.PI*2);
+ ctx.stroke();
+ ctx.beginPath();
+ ctx.arc(300,310,75,0,Math.PI);
+ ctx.stroke();
+ let drawing=false;
+ function pos(e){
+ const r=c.getBoundingClientRect();
+ return [(e.clientX-r.left)*c.width/r.width,
+ (e.clientY-r.top)*c.height/r.height];
+ }
+ c.onpointerdown=e=>{
+ drawing=true;
+ c.setPointerCapture(e.pointerId);
+ ctx.beginPath();
+ ctx.moveTo(...pos(e));
+ };
+ c.onpointermove=e=>{
+ if(!drawing)return;
+ ctx.strokeStyle=document.getElementById('paint').value;
+ ctx.lineWidth=16;
+ ctx.lineCap='round';
+ ctx.lineJoin='round';
+ ctx.lineTo(...pos(e));
+ ctx.stroke();
+ };
+ c.onpointerup=()=>drawing=false;
+ c.onpointercancel=()=>drawing=false;
+}
+
+home();
+</script>
+</body>
+</html>
