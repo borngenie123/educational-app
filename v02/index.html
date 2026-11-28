@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pequeños Genios</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ff;color:#202c50;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#202d60,#7252dc);color:white;padding:24px;border-radius:0 0 32px 32px}
+h1{font-size:28px;margin:12px 0}
+h2{font-size:23px}
+button,select{font:inherit;font-weight:bold;border:0;border-radius:15px;padding:14px;cursor:pointer}
+button:active{transform:scale(.97)}
+header button{background:white;color:#30265f}
+main{max-width:850px;margin:auto;padding:18px 16px 100px}
+.hero{display:flex;align-items:center;gap:15px}
+.mascot{font-size:65px}
+.card{background:white;padding:20px;border-radius:22px;margin:16px 0;box-shadow:0 5px 18px #202c5010}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:8px}
+.stats strong{display:block;font-size:24px;margin:6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.category{min-height:145px;text-align:left;color:#202c50;box-shadow:0 5px 15px #202c5010}
+.emoji{display:block;font-size:40px;margin-bottom:12px}
+small{display:block;margin-top:8px}
+.primary{background:#6546cf;color:white;width:100%;margin-top:12px}
+.answer{display:block;background:#eef0ff;color:#202c50;width:100%;margin:10px 0}
+.answer:disabled{opacity:.7}
+select{background:#eef0ff;width:100%;color:#202c50}
+.track{height:12px;background:#e8e7f6;border-radius:20px;overflow:hidden;margin:15px 0}
+.fill{height:100%;background:#39b982;border-radius:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 4px;box-shadow:0 -4px 20px #0001}
+nav button{background:white;color:#5541ad;font-size:12px;padding:8px}
+nav span{display:block;font-size:24px;margin-bottom:4px}
+canvas{width:100%;background:white;border:2px dashed #c5c9df;border-radius:18px;touch-action:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<small>LEARN · PLAY · DISCOVER</small>
+<div>
+<button onclick="setLang('es')">ES</button>
+<button onclick="setLang('en')">EN</button>
+</div>
+</div>
+<div class="hero">
+<div class="mascot">🤖</div>
+<div>
+<h1 id="brand"></h1>
+<p id="greeting"></p>
+</div>
+</div>
+</header>
+<main id="screen"></main>
+<nav id="nav"></nav>
+<script>
+const load=(key,fallback)=>{
+try{return JSON.parse(localStorage.getItem(key))??fallback}
+catch(e){return fallback}
+};
+const save=(key,value)=>{
+try{localStorage.setItem(key,JSON.stringify(value))}
+catch(e){}
+};
+let lang=load('geniusLang','es');
+let age=load('geniusAge',1);
+let points=load('points',0);
+let completed=load('geniusCompleted',0);
+let correct=load('geniusCorrect',0);
+let attempts=load('geniusAttempts',0);
+let category=0,index=0,quiz=[],locked=false;
+const t=(es,en)=>lang==='es'?es:en;
+const screen=document.getElementById('screen');
+const categories=[
+['🔢','Matemáticas','Mathematics','#dcecff'],
+['📚','Lectura y escritura','Reading and Writing','#ffe5d0'],
+['🧩','Lógica','Logic','#e8dfff'],
+['🎨','Colorear','Coloring','#ffe0ed'],
+['🔬','Ciencias','Science','#d9f2df'],
+['🌎','Conocimiento general','General Knowledge','#fff0bc']
+];
+const ages=[
+['3–5','Exploradores','Explorers'],
+['6–8','Aprendices','Learners'],
+['9–11','Genios','Geniuses'],
+['12–14','Maestros','Masters']
+];
+function setLang(value){
+lang=value;save('geniusLang',lang);home();
+}
+function setAge(value){
+age=Number(value);save('geniusAge',age);home();
+}
+function header(){
+document.documentElement.lang=lang;
+document.getElementById('brand').textContent=t('Pequeños Genios','Little Geniuses');
+document.getElementById('greeting').textContent=t('¡Hola! Soy tu compañero de aventuras.','Hello! I am your adventure buddy.');
+document.getElementById('nav').innerHTML=`
+<button onclick="home()"><span>🏠</span>${t('Inicio','Home')}</button>
+<button onclick="library()"><span>📚</span>${t('Biblioteca','Library')}</button>
+<button onclick="achievements()"><span>🏆</span>${t('Logros','Awards')}</button>
+<button onclick="parents()"><span>📊</span>${t('Progreso','Progress')}</button>`;
+}
+function stats(){
+return `<div class="card stats">
+<div>⭐<strong>${points}</strong>${t('Puntos','Points')}</div>
+<div>🏅<strong>${completed}</strong>${t('Misiones','Missions')}</div>
+<div>🚀<strong>${Math.floor(points/100)+1}</strong>${t('Nivel','Level')}</div>
+</div>`;
+}
+function home(){
+header();
+screen.innerHTML=stats()+`
+<div class="card">
+<h2>${t('Elige tu edad','Choose your age')}</h2>
+<select onchange="setAge(this.value)">
+${ages.map((a,i)=>`<option value="${i}" ${age===i?'selected':''}>${a[0]} · ${t(a[1],a[2])}</option>`).join('')}
+</select>
+</div>
+<h2>${t('Tu próxima aventura','Your next adventure')}</h2>
+<div class="grid">
+${categories.map((c,i)=>`<button class="category" style="background:${c[3]}" onclick="start(${i})"><span class="emoji">${c[0]}</span>${t(c[1],c[2])}<small>${t('Comenzar misión','Start mission')} →</small></button>`).join('')}
+</div>`;
+}
+function rand(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+function shuffle(array){
+for(let i=array.length-1;i>0;i--){
+let j=rand(0,i);
+[array[i],array[j]]=[array[j],array[i]];
+}
+return array;
+}
+function mathQuiz(){
+return Array.from({length:10},()=>{
+let a,b,result,label;
+if(age===0){
+a=rand(1,5);b=rand(1,5);
+result=a+b;label=`${a} + ${b} = ?`;
+}else if(age===1){
+a=rand(10,30);b=rand(1,10);
+if(rand(0,1)){
+result=a-b;label=`${a} − ${b} = ?`;
+}else{
+result=a+b;label=`${a} + ${b} = ?`;
+}
+}else if(age===2){
+a=rand(2,12);b=rand(2,12);
+if(rand(0,1)){
+result=a*b;label=`${a} × ${b} = ?`;
+}else{
+result=a;label=`${a*b} ÷ ${b} = ?`;
+}
+}else{
+a=rand(2,12);b=rand(2,9);
+let c=rand(1,20);
+result=a;label=`${b}x + ${c} = ${b*a+c}. x = ?`;
+}
+let options=shuffle([result,result+1,result+2,result+3]);
+return [label,options,options.indexOf(result)];
+});
+}
+const banks={
+1:[
+[['¿Cuál es una vocal?','Which is a vowel?'],['B','A','T'],1],
+[['¿Cuál es un animal?','Which is an animal?'],[['Mesa','Table'],['Perro','Dog'],['Silla','Chair']],1],
+[['¿Cuál es un verbo?','Which is a verb?'],[['Correr','Run'],['Azul','Blue'],['Mesa','Table']],0],
+[['¿Cuál es un adjetivo?','Which is an adjective?'],[['Árbol','Tree'],['Rápido','Fast'],['Saltar','Jump']],1]
+],
+2:[
+[['2, 4, 6, ¿qué sigue?','2, 4, 6, what comes next?'],['7','8','10'],1],
+[['¿Cuál es diferente?','Which is different?'],['🔵','🔵','🔺'],2],
+[['3, 6, 9, ¿qué sigue?','3, 6, 9, what comes next?'],['10','11','12'],2],
+[['10, 20, 30, ¿qué sigue?','10, 20, 30, what comes next?'],['40','50','60'],0]
+],
+4:[
+[['¿Qué órgano bombea sangre?','Which organ pumps blood?'],[['Pulmón','Lung'],['Corazón','Heart'],['Estómago','Stomach']],1],
+[['¿En qué planeta vivimos?','Which planet do we live on?'],[['Marte','Mars'],['Tierra','Earth'],['Venus','Venus']],1],
+[['¿Qué necesitan las plantas para la fotosíntesis?','What do plants need for photosynthesis?'],[['Luz','Light'],['Plástico','Plastic'],['Metal','Metal']],0],
+[['¿Cuál es un estado del agua?','Which is a state of water?'],[['Madera','Wood'],['Papel','Paper'],['Hielo','Ice']],2]
+],
+5:[
+[['¿Cuántos días tiene una semana?','How many days are in a week?'],['5','7','10'],1],
+[['¿Cuántos meses tiene un año?','How many months are in a year?'],['10','12','14'],1],
+[['¿Cuántas horas tiene un día?','How many hours are in a day?'],['24','12','30'],0],
+[['¿Cuántos minutos tiene una hora?','How many minutes are in an hour?'],['30','60','100'],1]
+]
+};
+function translate(value){
+return Array.isArray(value)?t(value[0],value[1]):value;
+}
+function start(i){
+category=i;index=0;
+if(i===3){coloring();return}
+quiz=i===0?mathQuiz():shuffle(banks[i].map(q=>[translate(q[0]),q[1].map(translate),q[2]]));
+showQuestion();
+}
+function showQuestion(){
+locked=false;
+if(index>=quiz.length){
+completed++;save('geniusCompleted',completed);
+screen.innerHTML=stats()+`<div class="card" style="text-align:center">
+<div style="font-size:80px">🏆</div>
+<h2>${t('¡Misión completada!','Mission completed!')}</h2>
+<p>${t('¡Excelente trabajo!','Great work!')}</p>
+<button class="primary" onclick="start(category)">${t('Otra misión','Another mission')}</button>
+<button class="primary" onclick="home()">${t('Volver al inicio','Back home')}</button></div>`;
+return;
+}
+let q=quiz[index];
+screen.innerHTML=`<button onclick="home()">← ${t('Inicio','Home')}</button>
+<h2>${t(categories[category][1],categories[category][2])}</h2>
+<div class="track"><div class="fill" style="width:${index/quiz.length*100}%"></div></div>
+<div class="card">
+<small>${t('Pregunta','Question')} ${index+1}/${quiz.length}</small>
+<h2>${q[0]}</h2>
+${q[1].map((a,i)=>`<button class="answer" onclick="answer(${i},this)">${a}</button>`).join('')}
+<p id="feedback" aria-live="polite"></p>
+<button class="primary" id="next" hidden onclick="index++;showQuestion()">${t('Continuar','Continue')} →</button>
+</div>`;
+}
+function answer(i,button){
+if(locked)return;
+attempts++;save('geniusAttempts',attempts);
+let feedback=document.getElementById('feedback');
+if(i===quiz[index][2]){
+locked=true;correct++;points+=10;
+save('points',points);save('geniusCorrect',correct);
+button.style.background='#b8f1cf';
+feedback.textContent=t('🎉 ¡Correcto! +10 puntos','🎉 Correct! +10 points');
+document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+document.getElementById('next').hidden=false;
+}else{
+button.style.background='#ffe0e0';
+feedback.textContent=t('💪 ¡Inténtalo otra vez!','💪 Try again!');
+}
+}
+function library(){
+screen.innerHTML=`<h2>📚 ${t('Biblioteca educativa','Learning library')}</h2>
+<p>${t('Colecciones en desarrollo','Collections in development')}</p>`+
+categories.map((c,i)=>`<div class="card" style="background:${c[3]}">
+<h2>${c[0]} ${t(c[1],c[2])}</h2>
+<p>${t('10 libros planificados','10 planned books')}</p>
+<button class="primary" onclick="start(${i})">${t('Probar actividad','Try activity')}</button>
+</div>`).join('');
+}
+function achievements(){
+screen.innerHTML=stats()+`<h2>🏆 ${t('Mis logros','My achievements')}</h2>`+
+[50,100,250,500,1000].map(n=>`<div class="card">
+<h2>${points>=n?'🏅':'🔒'} ${n} ${t('puntos','points')}</h2>
+<div class="track"><div class="fill" style="width:${Math.min(100,points/n*100)}%"></div></div>
+${points>=n?t('¡Desbloqueado!','Unlocked!'):t('Sigue aprendiendo','Keep learning')}
+</div>`).join('');
+}
+function parents(){
+screen.innerHTML=stats()+`<div class="card">
+<h2>📊 ${t('Progreso educativo','Learning progress')}</h2>
+<p>${t('Respuestas correctas','Correct answers')}: ${correct}</p>
+<p>${t('Intentos totales','Total attempts')}: ${attempts}</p>
+<h2>${attempts?Math.round(correct/attempts*100):0}%</h2>
+<p>${t('Precisión de respuestas','Answer accuracy')}</p>
+<small>${t('Datos guardados únicamente en este dispositivo.','Data stored only on this device.')}</small>
+</div>`;
+}
+function coloring(){
+screen.innerHTML=`<button onclick="home()">← ${t('Inicio','Home')}</button>
+<h2>🎨 ${t('Colorea tu aventura','Color your adventure')}</h2>
+<div class="card">
+<input type="color" id="paint" value="#6546cf">
+<canvas id="canvas" width="600" height="600"></canvas>
+<button class="primary" onclick="coloring()">${t('Empezar de nuevo','Start again')}</button>
+</div>`;
+let c=document.getElementById('canvas'),ctx=c.getContext('2d');
+ctx.strokeStyle='#202c50';ctx.lineWidth=5;
+ctx.beginPath();
+ctx.roundRect(150,140,300,260,40);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(235,230,30,0,Math.PI*2);
+ctx.moveTo(395,230);
+ctx.arc(365,230,30,0,Math.PI*2);
+ctx.stroke();
+ctx.strokeRect(235,310,130,35);
+ctx.beginPath();
+ctx.moveTo(300,140);ctx.lineTo(300,80);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(300,65,15,0,Math.PI*2);
+ctx.stroke();
+let drawing=false;
+function pos(e){
+let r=c.getBoundingClientRect();
+return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];
+}
+c.onpointerdown=e=>{
+drawing=true;c.setPointerCapture(e.pointerId);
+ctx.beginPath();ctx.moveTo(...pos(e));
+};
+c.onpointermove=e=>{
+if(!drawing)return;
+ctx.strokeStyle=document.getElementById('paint').value;
+ctx.lineWidth=18;ctx.lineCap='round';ctx.lineJoin='round';
+ctx.lineTo(...pos(e));ctx.stroke();
+};
+c.onpointerup=c.onpointercancel=()=>drawing=false;
+}
+home();
+</script>
+</body>
+</html>
+
+<style>
+body.quiz-mode header,
+body.quiz-mode nav {
+ display:none !important;
+}
+
+body.quiz-mode {
+ overflow:hidden;
+}
+
+body.quiz-mode main {
+ height:100vh;
+ height:100dvh;
+ max-width:650px;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ overflow-y:auto;
+}
+
+.quiz-top {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ font-size:14px;
+}
+
+.quiz-top button {
+ padding:8px 12px;
+ background:#e8e7fa;
+ color:#202c50;
+}
+
+.quiz-title {
+ font-size:18px;
+ margin:12px 0 4px;
+}
+
+.quiz-card {
+ background:white;
+ border-radius:22px;
+ padding:16px;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-evenly;
+ gap:8px;
+}
+
+.quiz-question {
+ text-align:center;
+ font-size:clamp(20px,5vw,30px);
+ margin:8px 0;
+}
+
+.quiz-answers {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+
+.quiz-answers .answer {
+ margin:0;
+ min-height:54px;
+ padding:12px 8px;
+ overflow-wrap:anywhere;
+ font-size:clamp(16px,4vw,22px);
+}
+
+.quiz-feedback {
+ min-height:24px;
+ text-align:center;
+ margin:4px 0;
+ font-weight:bold;
+}
+
+.quiz-next {
+ position:sticky;
+ bottom:0;
+ background:#f3f5ff;
+ padding:8px 0;
+}
+
+.quiz-next button {
+ margin:0;
+ min-height:48px;
+}
+
+.quiz-next button:disabled {
+ opacity:.45;
+ cursor:default;
+}
+
+@media(max-height:550px) {
+ .quiz-card {
+  padding:10px;
+  gap:4px;
+ }
+ .quiz-mascot {
+  display:none;
+ }
+ .quiz-answers .answer {
+  min-height:40px;
+  padding:8px;
+ }
+ .quiz-title {
+  margin:4px 0;
+ }
+}
+</style>
+
+<script>
+const originalHome=home;
+home=function(){
+ document.body.classList.remove('quiz-mode');
+ originalHome();
+};
+
+const originalShowQuestion=showQuestion;
+
+showQuestion=function(){
+ if(index>=quiz.length){
+  document.body.classList.remove('quiz-mode');
+  originalShowQuestion();
+  window.scrollTo(0,0);
+  return;
+ }
+
+ document.body.classList.add('quiz-mode');
+ locked=false;
+
+ const q=quiz[index];
+
+ screen.innerHTML=`
+ <div class="quiz-top">
+ <button onclick="home()">← ${t('Salir','Exit')}</button>
+ <strong id="quizPoints">⭐ ${points}</strong>
+ </div>
+
+ <h2 class="quiz-title">
+ ${t(categories[category][1],categories[category][2])}
+ </h2>
+
+ <small>
+ ${t('Pregunta','Question')}
+ ${index+1}/${quiz.length}
+ </small>
+
+ <div class="track">
+ <div class="fill"
+ style="width:${index/quiz.length*100}%">
+ </div>
+ </div>
+
+ <div class="quiz-card">
+ <div class="quiz-mascot"
+ style="text-align:center;font-size:38px">
+ 🤖
+ </div>
+
+ <h2 class="quiz-question">${q[0]}</h2>
+
+ <div class="quiz-answers">
+ ${q[1].map((a,i)=>`
+ <button class="answer"
+ onclick="answer(${i},this)">
+ ${a}
+ </button>`).join('')}
+ </div>
+
+ <p id="feedback" class="quiz-feedback"
+ aria-live="polite"></p>
+ </div>
+
+ <div class="quiz-next">
+ <button class="primary" id="next"
+ disabled
+ onclick="index++;showQuestion()">
+ ${t('Siguiente','Next')} →
+ </button>
+ </div>`;
+
+ window.scrollTo(0,0);
+ screen.scrollTop=0;
+};
+
+const originalAnswer=answer;
+
+answer=function(i,button){
+ originalAnswer(i,button);
+
+ if(locked){
+  document.getElementById('next').disabled=false;
+
+  document.getElementById('quizPoints')
+  .textContent='⭐ '+points;
+ }
+};
+</script>
