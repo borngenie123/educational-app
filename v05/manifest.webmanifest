@@ -1,0 +1,19 @@
+{
+  "name": "Pequeños Genios",
+  "short_name": "Pequeños Genios",
+  "description": "Aprende, practica y domina con PIX",
+  "lang": "es-PR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06142e",
+  "theme_color": "#06142e",
+  "icons": [
+    {
+      "src": "pg-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
