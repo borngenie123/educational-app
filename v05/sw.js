@@ -1,5 +1,5 @@
-const CACHE='pg-v1.1-offline-1';
-const FILES=['./','./index.html','./curriculum.js','./algebra.js','./pg-math.js','./pg-subjects.js','./pg-life.js','./pg-engine.js','./pg-expansion-math.js','./pg-expansion-subjects.js','./pg-expansion-life.js','./pg-expansion-engine.js','./pg-art.js','./main-page(1).png','./manifest.webmanifest','./pg-icon.svg'];
+const CACHE='pg-v1.1-offline-2';
+const FILES=['./','./index.html','./curriculum.js','./algebra.js','./pg-math.js','./pg-subjects.js','./pg-life.js','./pg-engine.js','./pg-expansion-math.js','./pg-expansion-subjects.js','./pg-expansion-life.js','./pg-expansion-engine.js','./pg-core-math.js','./pg-art.js','./main-page(1).png','./manifest.webmanifest','./pg-icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pg-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
