@@ -57,7 +57,9 @@ w.PG_buildPractice=function(base){
     const x=items[j%items.length];
     const guide=ideas.slice(0,4).map(y=>y.title+": "+y.theory).join("\n");
     const examples=items.map(y=>y.example+" Ejercicio: "+y.prompt+" Respuesta: "+y.answer+".").join("\n");
-    const generators=fn?items.map(y=>()=>fn(y)):prior.map(y=>()=>y.generator("es"));
+    const focus=fn?items.map(y=>()=>fn(y)):[];
+    const mixed=prior.map(y=>()=>y.generator("es"));
+    const generators=shuffle([...focus,...mixed,...items.flatMap(y=>[()=>apply(y),()=>concept(y,distinct(y,pool)),()=>rule(y,distinct(y,pool)),()=>example(y,distinct(y,pool))])]);
     let cursor=0;
     activities.push({id:"pg-workshop-"+course.id+"-"+level+"-"+(j+1),course:course.id,level,order:2000+j,title:"Taller: "+title,objective,theory:guide,example:examples,steps:["Lee y explica las reglas del nivel con tus palabras.","Estudia este ejemplo: "+x.example,"Intenta resolver: "+x.prompt,"Verifica: "+x.answer+". "+x.theory,"Practica los otros conceptos y revisa cualquier error."],hint:x.theory,generator:()=>generators[(cursor++)%generators.length]()});
    }
