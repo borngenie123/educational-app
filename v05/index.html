@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="pg-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pequeños Genios 1.1</title>
+<title>Pequeños Genios 1.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--accent:#55e9ff;--rgb:85,233,255;--deep:#123d70;--text:#f5f8ff}
@@ -81,7 +81,7 @@ body:not(.home-mode) nav a[aria-current=page]{background:radial-gradient(ellipse
 </style>
 </head>
 <body>
-<header><div class="pix-avatar" aria-hidden="true"></div><div><h1 id="brand">Pequeños Genios 1.1</h1><p id="subtitle">APRENDE · PRACTICA · DOMINA</p></div></header>
+<header><div class="pix-avatar" aria-hidden="true"></div><div><h1 id="brand">Pequeños Genios 1.2</h1><p id="subtitle">APRENDE · PRACTICA · DOMINA</p></div></header>
 <main id="app"></main><nav id="nav"></nav>
 <button id="full" class="full-toggle" type="button" aria-label="Pantalla completa" title="Pantalla completa" hidden>⛶</button>
 <script src="curriculum.js"></script>
@@ -96,6 +96,14 @@ body:not(.home-mode) nav a[aria-current=page]{background:radial-gradient(ellipse
 <script src="pg-expansion-engine.js"></script>
 <script src="pg-core-math.js"></script>
 <script src="pg-art.js"></script>
+<script src="pg-complete-spanish.js"></script>
+<script src="pg-complete-english.js"></script>
+<script src="pg-complete-science.js"></script>
+<script src="pg-complete-history.js"></script>
+<script src="pg-complete-logic.js"></script>
+<script src="pg-complete-art.js"></script>
+<script src="pg-complete-life.js"></script>
+<script src="pg-complete-engine.js"></script>
 <script>
 'use strict';
 const app=document.getElementById('app'), full=document.getElementById('full');
@@ -143,7 +151,8 @@ const financeLessons=(()=>{
  return list;
 })();
 
-const contentLessons=[...(window.EDU_ALGEBRA_LESSONS??[]),...financeLessons,...(window.PG_LESSONS??[]),...(window.PG_EXTRA_LESSONS??[]),...(window.PG_CORE_LESSONS??[])];
+const contentLessons=[...(window.EDU_ALGEBRA_LESSONS??[]),...financeLessons,...(window.PG_LESSONS??[]),...(window.PG_EXTRA_LESSONS??[]),...(window.PG_CORE_LESSONS??[]),...(window.PG_AUTHORED_LESSONS??[])];
+contentLessons.push(...(window.PG_buildPractice?.(contentLessons)??[]));
 const levelReviews=[];
 for(const course of window.EDU_COURSES??[]){
  if(course.id==='math-algebra')continue;
@@ -171,7 +180,7 @@ async function toggleFullscreen(){try{if(document.fullscreenElement){await docum
 full.addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',fullscreenState);
 function screen(type='normal',theme='default'){
  document.body.classList.toggle('home-mode',type==='home');document.body.classList.toggle('practice-mode',type==='practice');document.body.dataset.theme=theme;document.documentElement.lang=lang;
- $('brand').textContent=t('Pequeños Genios 1.1','Little Geniuses 1.1');$('subtitle').textContent=t('APRENDE · PRACTICA · DOMINA','LEARN · PRACTICE · MASTER');
+ $('brand').textContent=t('Pequeños Genios 1.2','Little Geniuses 1.2');$('subtitle').textContent=t('APRENDE · PRACTICA · DOMINA','LEARN · PRACTICE · MASTER');
  $('nav').innerHTML=[['inicio','🏠',t('Inicio','Home')],['lecciones','📖',t('Lecciones','Lessons')],['progreso','🏆',t('Progreso','Progress')],['ajustes','⚙️',t('Ajustes','Settings')]].map(([path,icon,label])=>`<a href="#${path}" ${((location.hash.slice(1)||'inicio').split('/')[0]===path || (path==='lecciones' && ['materia','curso','nivel','leccion','lenguaje','salud','finanzas'].includes(location.hash.slice(1).split('/')[0])))?'aria-current="page"':''}><span>${icon}</span>${label}</a>`).join('');
  full.hidden=type!=='home';fullscreenState();window.scrollTo(0,0);
 }
@@ -213,7 +222,7 @@ function advance(){if(!answered)return;answered=false;number++;nextQuestion()}
 function finishPractice(){screen('practice',courseTheme(lesson.course));const pct=Math.round(score/total*100),passed=pct>=threshold();if(mode==='assessment'){const prev=mastery(lesson);records[lesson.id]=Math.max(prev,pct);save(recordKey(),records);if(passed&&prev<threshold()){points+=100;save('pg-points-'+profileId,points)}}app.innerHTML=`<div class="card center"><span class="emoji">${passed?'🏆':'💪'}</span><h2>${t('Resultados','Results')}</h2><div class="result">${pct}%</div><p>${score}/${total} ${t('respuestas correctas','correct answers')}</p>${bar(pct)}<p>${mode==='assessment'?(passed?t('¡Lección dominada!','Lesson mastered!'):t('Repasa e inténtalo nuevamente.','Review and try again.')):t('Práctica completada. Realiza la evaluación para registrar tu dominio.','Practice completed. Take the assessment to record mastery.')}</p>${btn(t('Intentar nuevamente','Try again'),`startPractice('${mode}')`)}${link('leccion/'+lesson.id,t('Repasar lección','Review lesson'),'secondary')}${link('nivel/'+lesson.course+'/'+lesson.level,t('Continuar aprendiendo','Continue learning'),'secondary')}${link('inicio',t('Inicio','Home'),'secondary')}</div>`}
 function progress(){screen();const s=stats();app.innerHTML=`${back('inicio',t('Inicio','Home'))}<h2>🏆 ${t('Mi Progreso','My Progress')}</h2><div class="card"><h3>${esc(profiles.find(p=>p.id===profileId)?.name??"Estudiante")}</h3><p>⭐ ${points} puntos · 100 por cada lección dominada por primera vez.</p>${link('familia','Resumen familiar','secondary')}</div><div class="card center"><span class="emoji">🏅</span><div class="result">${s.percent}%</div>${bar(s.percent)}<p>${s.done} ${t('de','of')} ${s.count} ${t('lecciones dominadas','mastered lessons')}</p><small>${t('Tu progreso se guarda en este dispositivo.','Your progress is saved on this device.')}</small></div>${lessons().filter(l=>records[l.id]!==undefined).map(l=>`<div class="card"><h3>${mastered(l)?'🏆':'📘'} ${esc(tr(l.title))}</h3><strong>${mastery(l)}%</strong>${bar(mastery(l))}</div>`).join('')}${link('lecciones',t('Continuar aprendiendo','Continue learning'))}`}
 function setLang(v){lang=v;save('edu05-language',v);location.hash='inicio';route()}
-function settings(){screen();app.innerHTML=`${back('inicio',t('Inicio','Home'))}<h2>⚙️ ${t('Ajustes','Settings')}</h2><div class="card"><h3>👥 Perfiles del dispositivo</h3><p>Perfil: ${esc(profiles.find(p=>p.id===profileId)?.name??"Estudiante")}</p>${link('familia','Administrar perfiles y ver progreso','secondary')}</div><div class="card"><h3>🌐 ${t('Idioma','Language')}</h3><div class="grid"><p>Español (Puerto Rico) · El curso de inglés incluye vocabulario y ejemplos en inglés.</p></div></div><div class="card"><h3>🧭 Modo de aprendizaje</h3><p>${freeExplore?'Exploración libre activa: puedes revisar todos los niveles sin alterar tu dominio.':'Progreso guiado: domina las lecciones en orden para desbloquear los niveles.'}</p>${btn(freeExplore?'Activar progreso guiado':'Explorar todos los niveles','toggleExplore()')}</div><div class="card"><h3>${t('Pantalla completa','Fullscreen')}</h3>${btn(t('Activar o salir de pantalla completa','Enter or exit fullscreen'),'toggleFullscreen()')}</div><div class="card center"><div class="robot" aria-hidden="true"></div><h2>PIX</h2><p>${t('Tu compañero de aprendizaje.','Your learning companion.')}</p><strong>Pequeños Genios 1.1</strong><small>Neon Premium · Immersive Learning</small></div><div class="card"><h3>${t('Información académica','Academic information')}</h3><p>${t('Niveles de dificultad','Difficulty levels')}: ${window.EDU_LEVELS?.length??6}</p><p>${t('Dominio requerido','Required mastery')}: ${threshold()}%</p></div>${link('inicio',t('Regresar al inicio','Return home'))}`}
+function settings(){screen();app.innerHTML=`${back('inicio',t('Inicio','Home'))}<h2>⚙️ ${t('Ajustes','Settings')}</h2><div class="card"><h3>👥 Perfiles del dispositivo</h3><p>Perfil: ${esc(profiles.find(p=>p.id===profileId)?.name??"Estudiante")}</p>${link('familia','Administrar perfiles y ver progreso','secondary')}</div><div class="card"><h3>🌐 ${t('Idioma','Language')}</h3><div class="grid"><p>Español (Puerto Rico) · El curso de inglés incluye vocabulario y ejemplos en inglés.</p></div></div><div class="card"><h3>🧭 Modo de aprendizaje</h3><p>${freeExplore?'Exploración libre activa: puedes revisar todos los niveles sin alterar tu dominio.':'Progreso guiado: domina las lecciones en orden para desbloquear los niveles.'}</p>${btn(freeExplore?'Activar progreso guiado':'Explorar todos los niveles','toggleExplore()')}</div><div class="card"><h3>${t('Pantalla completa','Fullscreen')}</h3>${btn(t('Activar o salir de pantalla completa','Enter or exit fullscreen'),'toggleFullscreen()')}</div><div class="card center"><div class="robot" aria-hidden="true"></div><h2>PIX</h2><p>${t('Tu compañero de aprendizaje.','Your learning companion.')}</p><strong>Pequeños Genios 1.2</strong><small>Neon Premium · Immersive Learning</small></div><div class="card"><h3>${t('Información académica','Academic information')}</h3><p>${t('Niveles de dificultad','Difficulty levels')}: ${window.EDU_LEVELS?.length??6}</p><p>${t('Dominio requerido','Required mastery')}: ${threshold()}%</p></div>${link('inicio',t('Regresar al inicio','Return home'))}`}
 function toggleExplore(){freeExplore=!freeExplore;save("pg-explore",freeExplore);settings()}
 function speakLesson(){
  if(!lesson||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){alert('Este dispositivo no tiene lectura de voz disponible.');return}
