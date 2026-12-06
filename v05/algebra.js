@@ -974,3 +974,65 @@ window.EDU_ALGEBRA_LESSONS=lessons;
  A(6,'nonlinear-systems','Sistemas no lineales','Un sistema puede combinar ecuaciones lineales y cuadráticas. Sustituye una expresión en otra; resuelve y verifica cada par.','y=x²; y=4: (−2,4) y (2,4).','Iguala x²=4|Resuelve x=±2|Otro: y=x²; y=9 da x=±3.','Considera todas las raíces reales.',()=>{let a=R(2,12);return N('y=x²; y='+a*a+'. ¿x positivo?',a,'x²='+a*a+' implica x=±'+a)});
  test(6);
 })(window);
+
+/* Six additional lessons; preserve all existing progress keys. */
+(function(w){
+ const L=w.EDU_ALGEBRA_LESSONS;
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const Q=(prompt,answer,explanation,wrong=[answer+1,answer-1,answer+3])=>{
+  const options=[...new Set([answer,...wrong].map(String))];
+  for(let i=options.length-1;i>0;i--){let j=R(0,i);[options[i],options[j]]=[options[j],options[i]]}
+  return {question:prompt,answer:String(answer),options,correct:options.indexOf(String(answer)),explanation};
+ };
+ const add=(level,id,title,theory,example,steps,hint,generator)=>{
+  const assessment=L.find(x=>x.level===level&&x.id.includes("test"));
+  L.push({id:"algebra-"+id,course:"math-algebra",level,order:assessment.order-0.5,title,objective:"Comprender y aplicar: "+title+".",theory,example,steps,hint,generator});
+ };
+ add(1,"number-line","La recta numérica y la distancia",
+ "La recta numérica coloca los números en orden: los valores aumentan hacia la derecha y disminuyen hacia la izquierda. La distancia entre dos números es la diferencia entre el mayor y el menor; siempre es no negativa.",
+ "De −3 a 2 hay 5 unidades: 2−(−3)=5. De 4 a 7 hay 3 unidades: 7−4=3.",
+ ["Ubica −3 y 2 en la recta.","Cuenta tres pasos de −3 a 0 y dos de 0 a 2.","Suma 3+2=5.","Comprueba restando el menor del mayor: 2−(−3)=5."],
+ "Si cruzas el cero, suma las distancias de ambos números al cero.",
+ ()=>{let a=R(1,15),b=R(1,15);return Q("¿Cuántas unidades hay entre −"+a+" y "+b+"?",a+b,b+"−(−"+a+")="+(a+b)+".")});
+ add(2,"translate-expressions","Del lenguaje cotidiano al álgebra",
+ "Una expresión algebraica representa cantidades mediante números, variables y operaciones. El doble de x se escribe 2x; tres más que x se escribe x+3; la mitad de x se escribe x/2. Observa el orden y usa paréntesis cuando una operación afecta a un grupo.",
+ "El doble de un número aumentado en 3, si primero duplicamos y luego sumamos, es 2x+3. Si x=5, 2(5)+3=13. El doble de la suma de x y 3 es 2(x+3); si x=5, vale 16.",
+ ["Representa el número desconocido con x.","Identifica qué operación se realiza primero.","Escribe la expresión con paréntesis cuando sea necesario.","Sustituye x por 5 para comprobar ambos ejemplos."],
+ "Lee el enunciado en orden; no confundas 2x+3 con 2(x+3).",
+ ()=>{let x=R(2,12),a=R(2,8),b=R(2,9);let grouped=R(0,1);let ans=grouped?a*(x+b):a*x+b;return Q("Si x="+x+", calcula "+(grouped?"el producto de "+a+" por la suma de x y "+b:"el producto de "+a+" por x, y luego suma "+b)+".",ans,(grouped?a+"("+x+"+"+b+")":a+"×"+x+"+"+b)+"="+ans+".")});
+ add(3,"negative-inequality","Desigualdades con multiplicación y división negativas",
+ "Al multiplicar o dividir ambos lados de una desigualdad por un número negativo, se invierte el signo. Por ejemplo, si −2x > 6, dividir entre −2 produce x < −3. Esto conserva el conjunto de soluciones.",
+ "−3x ≤ 12: divide ambos lados entre −3 e invierte ≤ a ≥. Solución x ≥ −4. Otro: −2x > 10 implica x < −5.",
+ ["Identifica el coeficiente negativo de x: −3.","Divide ambos lados entre −3.","Invierte el símbolo ≤ a ≥.","Comprueba con x=0, que satisface −3(0)≤12, y con x=−5, que no satisface."],
+ "Al dividir por un número negativo, cambia la dirección de la desigualdad.",
+ ()=>{let a=R(2,10),b=R(2,15);let signs=[["<",">"],[">","<"],["≤","≥"],["≥","≤"]],s=signs[R(0,3)],ans="x "+s[1]+" −"+b;return Q("Resuelve −"+a+"x "+s[0]+" "+(a*b)+".",ans,"Divide entre −"+a+" e invierte "+s[0]+" a "+s[1]+". Resultado: "+ans+".",["x "+s[0]+" −"+b,"x "+s[1]+" "+b,"x "+s[0]+" "+b])});
+ add(4,"parallel-perpendicular","Rectas paralelas y perpendiculares",
+ "Dos rectas no verticales distintas son paralelas si tienen la misma pendiente. Son perpendiculares si el producto de sus pendientes es −1. Una recta vertical es perpendicular a una horizontal.",
+ "y=2x+1 y y=2x−4 son paralelas. y=2x+1 y y=−x/2+3 son perpendiculares porque 2(−1/2)=−1.",
+ ["Identifica la pendiente m en y=mx+b.","Compara ambas pendientes.","Si son iguales y las rectas son distintas, son paralelas.","Si su producto es −1, son perpendiculares."],
+ "Para una pendiente m distinta de cero, la perpendicular tiene pendiente −1/m.",
+ ()=>{let a=R(2,12),ans="−1/"+a;return Q("¿Cuál es la pendiente de una recta perpendicular a y="+a+"x+3?",ans,a+"×(−1/"+a+")=−1.",["1/"+a,String(a),"−"+a])});
+ add(5,"quadratic-vertex","Vértice y eje de simetría de una parábola",
+ "La gráfica de y=ax²+bx+c, con a distinto de cero, tiene eje de simetría x=−b/(2a). Sustituye esa x en la función para obtener la altura del vértice. Si a>0, el vértice es un mínimo; si a<0, es un máximo.",
+ "y=x²−6x+5: x=−(−6)/(2·1)=3. y=9−18+5=−4. Vértice (3,−4), mínimo. Otro: y=−x²+4x tiene vértice (2,4), máximo.",
+ ["Identifica a=1, b=−6 y c=5.","Calcula x=−b/(2a)=6/2=3.","Sustituye x=3: 3²−6(3)+5=−4.","Escribe el vértice (3,−4) y clasifícalo según el signo de a."],
+ "Primero calcula −b/(2a); después evalúa la función.",
+ ()=>{let a=R(1,5),h=R(1,10),k=R(-10,10),b=-2*a*h,c=a*h*h+k;let f=a+"x²−"+(-b)+"x"+(c>=0?"+":"−")+Math.abs(c);return R(0,1)?Q("¿Coordenada x del vértice de y="+f+"?",h,"−("+b+")/(2×"+a+")="+h+"."):Q("¿Coordenada y del vértice de y="+f+"?",k,"La x del vértice es "+h+". Sustituyendo, y="+k+".")});
+ add(6,"polynomial-remainder","Teorema del residuo y teorema del factor",
+ "Al dividir un polinomio P(x) entre x−r, el residuo es P(r). Si P(r)=0, x−r es factor del polinomio. Esta regla permite comprobar raíces sin hacer toda la división.",
+ "P(x)=x²−5x+6. P(2)=4−10+6=0, por lo tanto x−2 es factor. P(1)=1−5+6=2, así que al dividir entre x−1 el residuo es 2.",
+ ["Identifica r en el divisor x−r.","Sustituye r en cada término de P(x).","Calcula el valor respetando el orden de operaciones.","Si el resultado es cero, el divisor es factor; si no, el resultado es el residuo."],
+ "Para un divisor x−r, evalúa P(r), no P(−r).",
+ ()=>{let a=R(1,5),b=R(1,9),c=R(-9,9),r=R(1,9),ans=a*r*r+b*r+c;return Q("¿Residuo al dividir P(x)="+a+"x²+"+b+"x"+(c>=0?"+":"−")+Math.abs(c)+" entre x−"+r+"?",ans,"P("+r+")="+a+"×"+r+"²+"+b+"×"+r+(c>=0?"+":"−")+Math.abs(c)+"="+ans+".")});
+ for(let n=1;n<=6;n++){
+  const exam=L.find(x=>x.level===n&&x.id.includes("test"));
+  const bank=L.filter(x=>x.level===n&&x!==exam);
+  exam.reviewBank=bank;
+  exam.theory="Repasa las diez lecciones del nivel: "+bank.map(x=>typeof x.title==="object"?x.title.es:x.title).join("; ")+".";
+  exam.example="Resuelve un ejercicio de cada tema sin consultar la solución. Comprueba tus respuestas al terminar.";
+  exam.steps=["Identifica el concepto que evalúa cada pregunta.","Aplica la regla correspondiente.","Comprueba el resultado y repasa los errores."];
+  exam.hint="Repasa las diez lecciones anteriores.";
+  exam.generator=()=>bank[R(0,bank.length-1)].generator("es");
+ }
+ L.sort((a,b)=>a.level-b.level||a.order-b.order);
+})(window);
