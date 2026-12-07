@@ -51,7 +51,9 @@ w.PG_buildPractice=function(base){
     ["Preparación para la evaluación","Practica sin mirar la teoría y explica después tus resultados.",null],
     ["Integración de conocimientos","Combina conceptos del nivel mediante preguntas de las lecciones estudiadas.",null]
    ];
-   const count=Math.max(0,9-old.length);
+   // Keep old optional workshop IDs for existing student records, even after thematic expansion.
+   const original=old.filter(l=>!/^pg-new-history-(ancient|geography)-[1-6]-[3-8]$/.test(l.id));
+   const count=Math.max(0,9-original.length);
    for(let j=0;j<count;j++){
     const [title,objective,fn]=plans[j%plans.length];
     const x=items[j%items.length];
