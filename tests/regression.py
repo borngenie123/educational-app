@@ -58,6 +58,15 @@ def check(page):
           if(!isReview(list.at(-1))) throw Error(course.id+level);
         }
       }
+      const nature = all.filter(l=>l.course==='science-nature'&&!isReview(l)&&!isWorkshop(l));
+      if(nature.length!==60) throw Error('Ciencias Naturales: '+nature.length+' temas');
+      for(let level=1;level<=6;level++){
+        if(nature.filter(l=>l.level===level).length!==10) throw Error('Nivel de Ciencias Naturales '+level);
+      }
+      for(const l of nature){
+        const pool=collectUniqueQuestions([l],10);
+        if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
+      }
       freeExplore=true;
       for(const l of all){
         openLesson(l.id);
