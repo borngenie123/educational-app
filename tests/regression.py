@@ -67,6 +67,19 @@ def check(page):
         const pool=collectUniqueQuestions([l],10);
         if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
       }
+      const biology = all.filter(l=>l.course==='science-biology'&&!isReview(l)&&!isWorkshop(l));
+      if(biology.length!==60) throw Error('Biología: '+biology.length+' temas');
+      for(let level=1;level<=6;level++){
+        if(biology.filter(l=>l.level===level).length!==10) throw Error('Nivel de Biología '+level);
+        for(const course of ['science-biology','science-nature']){
+          const resources=window.PG_TUTORIALS.resources(course,level);
+          if(!resources.length||resources.some(v=>!v.url.startsWith('https://www.youtube.com/watch?v='))) throw Error('Tutoriales '+course+' '+level);
+        }
+      }
+      for(const l of biology){
+        const pool=collectUniqueQuestions([l],10);
+        if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
+      }
       freeExplore=true;
       for(const l of all){
         openLesson(l.id);
