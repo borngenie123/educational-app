@@ -71,7 +71,7 @@ def check(page):
       if(biology.length!==60) throw Error('Biología: '+biology.length+' temas');
       for(let level=1;level<=6;level++){
         if(biology.filter(l=>l.level===level).length!==10) throw Error('Nivel de Biología '+level);
-        for(const course of ['science-biology','science-nature','science-anatomy','science-chemistry','science-physics']){
+        for(const course of ['science-biology','science-nature','science-anatomy','science-chemistry','science-physics','spanish-grammar','english-grammar']){
           const resources=window.PG_TUTORIALS.resources(course,level);
           if(!resources.length||resources.some(v=>!v.url.startsWith('https://www.youtube.com/watch?v='))) throw Error('Tutoriales '+course+' '+level);
         }
@@ -106,6 +106,17 @@ def check(page):
       for(const l of physics){
         const pool=collectUniqueQuestions([l],10);
         if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
+      }
+      for(const course of ['spanish-grammar','english-grammar']){
+        const grammar=all.filter(l=>l.course===course&&!isReview(l)&&!isWorkshop(l));
+        if(grammar.length!==60) throw Error(course+': '+grammar.length+' temas');
+        for(let level=1;level<=6;level++){
+          if(grammar.filter(l=>l.level===level).length!==10) throw Error(course+' nivel '+level);
+        }
+        for(const l of grammar){
+          const pool=collectUniqueQuestions([l],10);
+          if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
+        }
       }
       freeExplore=true;
       for(const l of all){
