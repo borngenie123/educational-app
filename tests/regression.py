@@ -71,7 +71,7 @@ def check(page):
       if(biology.length!==60) throw Error('Biología: '+biology.length+' temas');
       for(let level=1;level<=6;level++){
         if(biology.filter(l=>l.level===level).length!==10) throw Error('Nivel de Biología '+level);
-        for(const course of ['science-biology','science-nature','science-anatomy']){
+        for(const course of ['science-biology','science-nature','science-anatomy','science-chemistry']){
           const resources=window.PG_TUTORIALS.resources(course,level);
           if(!resources.length||resources.some(v=>!v.url.startsWith('https://www.youtube.com/watch?v='))) throw Error('Tutoriales '+course+' '+level);
         }
@@ -86,6 +86,15 @@ def check(page):
         if(anatomy.filter(l=>l.level===level).length!==10) throw Error('Nivel de Anatomía '+level);
       }
       for(const l of anatomy){
+        const pool=collectUniqueQuestions([l],10);
+        if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
+      }
+      const chemistry=all.filter(l=>l.course==='science-chemistry'&&!isReview(l)&&!isWorkshop(l));
+      if(chemistry.length!==60) throw Error('Química: '+chemistry.length+' temas');
+      for(let level=1;level<=6;level++){
+        if(chemistry.filter(l=>l.level===level).length!==10) throw Error('Nivel de Química '+level);
+      }
+      for(const l of chemistry){
         const pool=collectUniqueQuestions([l],10);
         if(pool.length!==10||!pool.every(validQuestion)) throw Error('Banco incompleto: '+l.id);
       }
