@@ -258,6 +258,264 @@ const specific={
     ]
   }
 };
+levels["science-anatomy"]={
+  "1": [
+    {
+      "title": "Sistema locomotor: huesos y músculos",
+      "channel": "Smile and Learn - Español",
+      "url": "https://www.youtube.com/watch?v=zBj34cis3SU"
+    },
+    {
+      "title": "Posición anatómica, términos direccionales y planos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=wCbQwElMkqM"
+    }
+  ],
+  "2": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    },
+    {
+      "title": "Sistema locomotor: huesos y músculos",
+      "channel": "Smile and Learn - Español",
+      "url": "https://www.youtube.com/watch?v=zBj34cis3SU"
+    }
+  ],
+  "3": [
+    {
+      "title": "Sistema circulatorio: anatomía y fisiología",
+      "channel": "Dr. Alberto Sanagustín",
+      "url": "https://www.youtube.com/watch?v=5vs2unLw3wc"
+    }
+  ],
+  "4": [
+    {
+      "title": "El sistema respiratorio del cuerpo humano",
+      "channel": "Smile and Learn - Español",
+      "url": "https://www.youtube.com/watch?v=Wq_bPoRTn7I"
+    },
+    {
+      "title": "El aparato respiratorio: partes y funcionamiento",
+      "channel": "Lifeder Educación",
+      "url": "https://www.youtube.com/watch?v=W4dBisxcl1g"
+    }
+  ],
+  "5": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    },
+    {
+      "title": "Cómo funciona el sistema urinario",
+      "channel": "Urology Care Foundation",
+      "url": "https://www.youtube.com/watch?v=ZhiASWyo7PQ"
+    },
+    {
+      "title": "Nefrona y circulación renal",
+      "channel": "Dr. Alberto Sanagustín",
+      "url": "https://www.youtube.com/watch?v=4HnPC-0Q3yg"
+    }
+  ],
+  "6": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    },
+    {
+      "title": "Introducción al sistema endocrino",
+      "channel": "Facultad de Medicina · UNAM",
+      "url": "https://www.youtube.com/watch?v=vc8TQrOgZkU"
+    }
+  ]
+};
+specific["science-anatomy"]={
+  "Posición anatómica": [
+    {
+      "title": "Posición anatómica, términos direccionales y planos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=wCbQwElMkqM"
+    }
+  ],
+  "Planos anatómicos": [
+    {
+      "title": "Posición anatómica, términos direccionales y planos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=wCbQwElMkqM"
+    }
+  ],
+  "Términos de dirección": [
+    {
+      "title": "Posición anatómica, términos direccionales y planos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=wCbQwElMkqM"
+    }
+  ],
+  "Músculo": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    }
+  ],
+  "Músculo liso": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    }
+  ],
+  "Músculo cardíaco": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    }
+  ],
+  "Sarcómero": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    }
+  ],
+  "Unidad motora": [
+    {
+      "title": "Sistema muscular: tipos y clasificación",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=8bmal-tpUFo"
+    }
+  ],
+  "Riñón": [
+    {
+      "title": "Cómo funciona el sistema urinario",
+      "channel": "Urology Care Foundation",
+      "url": "https://www.youtube.com/watch?v=ZhiASWyo7PQ"
+    }
+  ],
+  "Uréteres, vejiga y uretra": [
+    {
+      "title": "Cómo funciona el sistema urinario",
+      "channel": "Urology Care Foundation",
+      "url": "https://www.youtube.com/watch?v=ZhiASWyo7PQ"
+    }
+  ],
+  "Nefrona": [
+    {
+      "title": "Nefrona y circulación renal",
+      "channel": "Dr. Alberto Sanagustín",
+      "url": "https://www.youtube.com/watch?v=4HnPC-0Q3yg"
+    }
+  ],
+  "Filtración glomerular": [
+    {
+      "title": "Nefrona y circulación renal",
+      "channel": "Dr. Alberto Sanagustín",
+      "url": "https://www.youtube.com/watch?v=4HnPC-0Q3yg"
+    }
+  ],
+  "Reabsorción y secreción tubular": [
+    {
+      "title": "Nefrona y circulación renal",
+      "channel": "Dr. Alberto Sanagustín",
+      "url": "https://www.youtube.com/watch?v=4HnPC-0Q3yg"
+    }
+  ],
+  "Hígado": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    }
+  ],
+  "Función hepática": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    }
+  ],
+  "Estómago": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    }
+  ],
+  "Intestino delgado y absorción": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    }
+  ],
+  "Páncreas y vesícula biliar": [
+    {
+      "title": "Sistema digestivo: funciones, anatomía y órganos",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=vakyNiNSwTU"
+    }
+  ],
+  "Sistema endocrino": [
+    {
+      "title": "Introducción al sistema endocrino",
+      "channel": "Facultad de Medicina · UNAM",
+      "url": "https://www.youtube.com/watch?v=vc8TQrOgZkU"
+    }
+  ],
+  "Regulación hormonal": [
+    {
+      "title": "Introducción al sistema endocrino",
+      "channel": "Facultad de Medicina · UNAM",
+      "url": "https://www.youtube.com/watch?v=vc8TQrOgZkU"
+    }
+  ],
+  "Hipotálamo e hipófisis": [
+    {
+      "title": "Introducción al sistema endocrino",
+      "channel": "Facultad de Medicina · UNAM",
+      "url": "https://www.youtube.com/watch?v=vc8TQrOgZkU"
+    }
+  ],
+  "Sistema nervioso": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    }
+  ],
+  "Sinapsis": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    }
+  ],
+  "Neurona y potencial de acción": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    }
+  ],
+  "Médula espinal y reflejos": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    }
+  ],
+  "Sistema nervioso autónomo": [
+    {
+      "title": "Sistema nervioso: partes y funciones",
+      "channel": "Kenhub - Aprende Anatomía Humana",
+      "url": "https://www.youtube.com/watch?v=_DSntfLTNuU"
+    }
+  ]
+};
 function resources(course,level,title){const direct=specific[course]?.[title]||[];const broad=levels[course]?.[level]||[];const seen=new Set();return [...direct,...broad].filter(v=>!seen.has(v.url)&&seen.add(v.url));}
 w.PG_TUTORIALS={resources};
 })(window);
