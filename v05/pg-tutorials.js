@@ -690,6 +690,248 @@ specific["science-chemistry"]={
     }
   ]
 };
+levels["science-physics"]={
+  "1": [
+    {
+      "title": "Magnitudes físicas y Sistema Internacional de Unidades",
+      "channel": "Matemóvil",
+      "url": "https://www.youtube.com/watch?v=hlV9c_Aa0P4"
+    }
+  ],
+  "2": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "3": [
+    {
+      "title": "Movimiento rectilíneo uniforme: ejercicio resuelto",
+      "channel": "Matemáticas Física y Química",
+      "url": "https://www.youtube.com/watch?v=YlAJlFI-K48"
+    },
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 1",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=kswoVPNeXgA"
+    }
+  ],
+  "4": [
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 1",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=kswoVPNeXgA"
+    },
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 2",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=mneT3j0mmE0"
+    },
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "5": [
+    {
+      "title": "Trabajo, energía y potencia: curso desde cero",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=nSYCcJESDrU",
+      "note": "Recurso largo; consulta las secciones de trabajo (21:42), energía potencial (28:15) y potencia (1:27:12)."
+    }
+  ],
+  "6": [
+    {
+      "title": "Impulso y cantidad de movimiento: conceptos y ecuaciones",
+      "channel": "Emanuel Martin",
+      "url": "https://www.youtube.com/watch?v=Y4y5GdQBocI"
+    },
+    {
+      "title": "Ejercicios de frecuencia, período y longitud de onda",
+      "channel": "Video de ejercicios de ondas",
+      "url": "https://www.youtube.com/watch?v=U5gm8-r_yLE"
+    },
+    {
+      "title": "Reflexión y refracción de la luz: ley de Snell",
+      "channel": "Video de ejercicios de óptica",
+      "url": "https://www.youtube.com/watch?v=XTJ_I6OLl0Y"
+    },
+    {
+      "title": "Ley de Ohm",
+      "channel": "Recurso recomendado por IES Virgen del Mar",
+      "url": "https://www.youtube.com/watch?v=m7HY1Or01S0",
+      "note": "Enlace publicado por el centro educativo; disponibilidad de reproducción no comprobada. Utiliza solo ejercicios teóricos, no instalaciones reales."
+    }
+  ]
+};
+specific["science-physics"]={
+  "Magnitudes y unidades SI": [
+    {
+      "title": "Magnitudes físicas y Sistema Internacional de Unidades",
+      "channel": "Matemóvil",
+      "url": "https://www.youtube.com/watch?v=hlV9c_Aa0P4"
+    }
+  ],
+  "Conversión de unidades": [
+    {
+      "title": "Magnitudes físicas y Sistema Internacional de Unidades",
+      "channel": "Matemóvil",
+      "url": "https://www.youtube.com/watch?v=hlV9c_Aa0P4"
+    }
+  ],
+  "Fuerza neta": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Primera ley de Newton": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Fricción estática y cinética": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Movimiento rectilíneo uniforme": [
+    {
+      "title": "Movimiento rectilíneo uniforme: ejercicio resuelto",
+      "channel": "Matemáticas Física y Química",
+      "url": "https://www.youtube.com/watch?v=YlAJlFI-K48"
+    }
+  ],
+  "Aceleración promedio": [
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 1",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=kswoVPNeXgA"
+    }
+  ],
+  "Movimiento rectilíneo uniformemente acelerado": [
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 1",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=kswoVPNeXgA"
+    },
+    {
+      "title": "Movimiento rectilíneo uniformemente acelerado: problema 2",
+      "channel": "julioprofe",
+      "url": "https://www.youtube.com/watch?v=mneT3j0mmE0"
+    }
+  ],
+  "Segunda ley de Newton": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Plano inclinado": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Movimiento circular uniforme": [
+    {
+      "title": "Problemas de dinámica resueltos paso a paso",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=KVRTwzyjp3g"
+    }
+  ],
+  "Trabajo mecánico": [
+    {
+      "title": "Trabajo, energía y potencia: curso desde cero",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=nSYCcJESDrU",
+      "note": "Recurso largo; consulta las secciones de trabajo (21:42), energía potencial (28:15) y potencia (1:27:12)."
+    }
+  ],
+  "Energía cinética": [
+    {
+      "title": "Trabajo, energía y potencia: curso desde cero",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=nSYCcJESDrU",
+      "note": "Recurso largo; consulta las secciones de trabajo (21:42), energía potencial (28:15) y potencia (1:27:12)."
+    }
+  ],
+  "Potencia mecánica": [
+    {
+      "title": "Trabajo, energía y potencia: curso desde cero",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=nSYCcJESDrU",
+      "note": "Recurso largo; consulta las secciones de trabajo (21:42), energía potencial (28:15) y potencia (1:27:12)."
+    }
+  ],
+  "Energía potencial elástica": [
+    {
+      "title": "Trabajo, energía y potencia: curso desde cero",
+      "channel": "Matemáticas con Juan",
+      "url": "https://www.youtube.com/watch?v=nSYCcJESDrU",
+      "note": "Recurso largo; consulta las secciones de trabajo (21:42), energía potencial (28:15) y potencia (1:27:12)."
+    }
+  ],
+  "Impulso": [
+    {
+      "title": "Impulso y cantidad de movimiento: conceptos y ecuaciones",
+      "channel": "Emanuel Martin",
+      "url": "https://www.youtube.com/watch?v=Y4y5GdQBocI"
+    }
+  ],
+  "Momento lineal": [
+    {
+      "title": "Impulso y cantidad de movimiento: conceptos y ecuaciones",
+      "channel": "Emanuel Martin",
+      "url": "https://www.youtube.com/watch?v=Y4y5GdQBocI"
+    }
+  ],
+  "Conservación del momento": [
+    {
+      "title": "Impulso y cantidad de movimiento: conceptos y ecuaciones",
+      "channel": "Emanuel Martin",
+      "url": "https://www.youtube.com/watch?v=Y4y5GdQBocI"
+    }
+  ],
+  "Ondas y longitud de onda": [
+    {
+      "title": "Ejercicios de frecuencia, período y longitud de onda",
+      "channel": "Video de ejercicios de ondas",
+      "url": "https://www.youtube.com/watch?v=U5gm8-r_yLE"
+    }
+  ],
+  "Frecuencia, período y sonido": [
+    {
+      "title": "Ejercicios de frecuencia, período y longitud de onda",
+      "channel": "Video de ejercicios de ondas",
+      "url": "https://www.youtube.com/watch?v=U5gm8-r_yLE"
+    }
+  ],
+  "Reflexión y refracción de la luz": [
+    {
+      "title": "Reflexión y refracción de la luz: ley de Snell",
+      "channel": "Video de ejercicios de óptica",
+      "url": "https://www.youtube.com/watch?v=XTJ_I6OLl0Y"
+    }
+  ],
+  "Corriente, voltaje y resistencia": [
+    {
+      "title": "Ley de Ohm",
+      "channel": "Recurso recomendado por IES Virgen del Mar",
+      "url": "https://www.youtube.com/watch?v=m7HY1Or01S0",
+      "note": "Enlace publicado por el centro educativo; disponibilidad de reproducción no comprobada. Utiliza solo ejercicios teóricos, no instalaciones reales."
+    }
+  ]
+};
 function resources(course,level,title){const direct=specific[course]?.[title]||[];const broad=levels[course]?.[level]||[];const seen=new Set();return [...direct,...broad].filter(v=>!seen.has(v.url)&&seen.add(v.url));}
 w.PG_TUTORIALS={resources};
 })(window);

@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="pg-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pequeños Genios 1.7.7</title>
+<title>Pequeños Genios 1.7.8</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--accent:#55e9ff;--rgb:85,233,255;--deep:#123d70;--text:#f5f8ff}
@@ -111,7 +111,7 @@ body:not(.home-mode) nav a[aria-current=page]{background:radial-gradient(ellipse
 </style>
 </head>
 <body>
-<header><div class="pix-avatar" aria-hidden="true"></div><div><h1 id="brand">Pequeños Genios 1.7.7</h1><p id="subtitle">APRENDE · PRACTICA · DOMINA</p></div></header>
+<header><div class="pix-avatar" aria-hidden="true"></div><div><h1 id="brand">Pequeños Genios 1.7.8</h1><p id="subtitle">APRENDE · PRACTICA · DOMINA</p></div></header>
 <main id="app"></main><nav id="nav"></nav>
 <button id="full" class="full-toggle" type="button" aria-label="Pantalla completa" title="Pantalla completa" hidden>⛶</button>
 <script src="curriculum.js"></script>
@@ -133,6 +133,7 @@ body:not(.home-mode) nav a[aria-current=page]{background:radial-gradient(ellipse
 <script src="pg-biology.js"></script>
 <script src="pg-anatomy.js"></script>
 <script src="pg-chemistry.js"></script>
+<script src="pg-physics.js"></script>
 <script src="pg-tutorials.js"></script>
 <script src="pg-complete-history.js"></script>
 <script src="pg-complete-logic.js"></script>
@@ -200,6 +201,7 @@ window.PG_NATURE.enrich(contentLessons);
 window.PG_BIOLOGY.enrich(contentLessons);
 window.PG_ANATOMY.enrich(contentLessons);
 window.PG_CHEMISTRY.enrich(contentLessons);
+window.PG_PHYSICS.enrich(contentLessons);
 contentLessons.push(...(window.PG_buildPractice?.(contentLessons)??[]));
 const levelReviews=[];
 for(const course of window.EDU_COURSES??[]){
@@ -290,7 +292,7 @@ async function toggleFullscreen(){try{if(document.fullscreenElement){await docum
 full.addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',fullscreenState);
 function screen(type='normal',theme='default'){
  document.body.classList.toggle('home-mode',type==='home');document.body.classList.toggle('practice-mode',type==='practice');document.body.dataset.theme=theme;document.documentElement.lang=lang;
- $('brand').textContent=t('Pequeños Genios 1.7.7','Little Geniuses 1.7.7');$('subtitle').textContent=t('APRENDE · PRACTICA · DOMINA','LEARN · PRACTICE · MASTER');
+ $('brand').textContent=t('Pequeños Genios 1.7.8','Little Geniuses 1.7.8');$('subtitle').textContent=t('APRENDE · PRACTICA · DOMINA','LEARN · PRACTICE · MASTER');
  $('nav').innerHTML=[['inicio','🏠',t('Inicio','Home')],['lecciones','📖',t('Lecciones','Lessons')],['progreso','🏆',t('Progreso','Progress')],['ajustes','⚙️',t('Ajustes','Settings')]].map(([path,icon,label])=>`<a href="#${path}" ${((location.hash.slice(1)||'inicio').split('/')[0]===path || (path==='lecciones' && ['materia','curso','nivel','leccion','lenguaje','salud','finanzas'].includes(location.hash.slice(1).split('/')[0])))?'aria-current="page"':''}><span>${icon}</span>${label}</a>`).join('');
  full.hidden=type!=='home';fullscreenState();window.scrollTo(0,0);
 }
@@ -424,7 +426,7 @@ function openInstall(){
  '<details class="card"><summary>Instalar en otro dispositivo</summary><p>iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio.</p><p>Android: Chrome → menú → Instalar aplicación.</p><p>Windows: Edge → menú → Aplicaciones → Instalar.</p><p>Mac: Safari → Archivo → Añadir al Dock.</p><p>Abre esta dirección en el otro equipo:</p><p style="overflow-wrap:anywhere">https://borngenie123.github.io/educational-app/v05/</p></details>'+link('inicio','Regresar al inicio');
 }
 
-function settings(){screen();app.innerHTML=`${back('inicio',t('Inicio','Home'))}<h2>⚙️ ${t('Ajustes','Settings')}</h2><div class="card"><h3>📲 Instalar aplicación</h3><p>Android · iPhone · iPad · Windows · Mac</p>${link('instalar','Instalar Pequeños Genios','secondary')}</div><div class="card"><h3>👥 Perfiles del dispositivo</h3><p>Perfil: ${esc(profiles.find(p=>p.id===profileId)?.name??"Estudiante")}</p>${link('familia','Administrar perfiles y ver progreso','secondary')}</div><div class="card"><h3>🌐 ${t('Idioma','Language')}</h3><div class="grid"><p>Español (Puerto Rico) · El curso de inglés incluye vocabulario y ejemplos en inglés.</p></div></div><div class="card"><h3>🧭 Modo de aprendizaje</h3><p>${freeExplore?'Exploración libre activa: puedes revisar todos los niveles sin alterar tu dominio.':'Progreso guiado: completa las lecciones en orden y aprueba la evaluación integradora del nivel con diez preguntas.'}</p>${btn(freeExplore?'Activar progreso guiado':'Explorar todos los niveles','toggleExplore()')}</div><div class="card"><h3>${t('Pantalla completa','Fullscreen')}</h3>${btn(t('Activar o salir de pantalla completa','Enter or exit fullscreen'),'toggleFullscreen()')}</div><div class="center pix-free-panel"><div class="robot" aria-hidden="true"></div><h2>PIX</h2><p>${t('Tu compañero de aprendizaje.','Your learning companion.')}</p><strong>Pequeños Genios 1.7.7</strong><small>Neon Premium · Immersive Learning</small></div><div class="card"><h3>${t('Información académica','Academic information')}</h3><p>${t('Niveles de dificultad','Difficulty levels')}: ${window.EDU_LEVELS?.length??6}</p><p>${t('Dominio requerido','Required mastery')}: ${threshold()}%</p></div>${link('inicio',t('Regresar al inicio','Return home'))}`}
+function settings(){screen();app.innerHTML=`${back('inicio',t('Inicio','Home'))}<h2>⚙️ ${t('Ajustes','Settings')}</h2><div class="card"><h3>📲 Instalar aplicación</h3><p>Android · iPhone · iPad · Windows · Mac</p>${link('instalar','Instalar Pequeños Genios','secondary')}</div><div class="card"><h3>👥 Perfiles del dispositivo</h3><p>Perfil: ${esc(profiles.find(p=>p.id===profileId)?.name??"Estudiante")}</p>${link('familia','Administrar perfiles y ver progreso','secondary')}</div><div class="card"><h3>🌐 ${t('Idioma','Language')}</h3><div class="grid"><p>Español (Puerto Rico) · El curso de inglés incluye vocabulario y ejemplos en inglés.</p></div></div><div class="card"><h3>🧭 Modo de aprendizaje</h3><p>${freeExplore?'Exploración libre activa: puedes revisar todos los niveles sin alterar tu dominio.':'Progreso guiado: completa las lecciones en orden y aprueba la evaluación integradora del nivel con diez preguntas.'}</p>${btn(freeExplore?'Activar progreso guiado':'Explorar todos los niveles','toggleExplore()')}</div><div class="card"><h3>${t('Pantalla completa','Fullscreen')}</h3>${btn(t('Activar o salir de pantalla completa','Enter or exit fullscreen'),'toggleFullscreen()')}</div><div class="center pix-free-panel"><div class="robot" aria-hidden="true"></div><h2>PIX</h2><p>${t('Tu compañero de aprendizaje.','Your learning companion.')}</p><strong>Pequeños Genios 1.7.8</strong><small>Neon Premium · Immersive Learning</small></div><div class="card"><h3>${t('Información académica','Academic information')}</h3><p>${t('Niveles de dificultad','Difficulty levels')}: ${window.EDU_LEVELS?.length??6}</p><p>${t('Dominio requerido','Required mastery')}: ${threshold()}%</p></div>${link('inicio',t('Regresar al inicio','Return home'))}`}
 function toggleExplore(){freeExplore=!freeExplore;save("pg-explore",freeExplore);settings()}
 function speakLesson(){
  if(!lesson||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){alert('Este dispositivo no tiene lectura de voz disponible.');return}
