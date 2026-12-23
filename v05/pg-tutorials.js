@@ -516,6 +516,180 @@ specific["science-anatomy"]={
     }
   ]
 };
+levels["science-chemistry"]={
+  "1": [
+    {
+      "title": "Propiedades y estados de la materia, sustancias puras y mezclas",
+      "channel": "Antonio Díaz Profe",
+      "url": "https://www.youtube.com/watch?v=fWvvuzJBlbI"
+    }
+  ],
+  "2": [
+    {
+      "title": "Materia y tabla periódica",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jjDlTBCjaCM",
+      "note": "Recurso antiguo: la tabla periódica reconoce actualmente 118 elementos."
+    }
+  ],
+  "3": [
+    {
+      "title": "Tipos de enlaces químicos: iónico, covalente polar y no polar, y metálico",
+      "channel": "Cómo Aprender Fácil",
+      "url": "https://www.youtube.com/watch?v=Whxeruefjsw"
+    }
+  ],
+  "4": [
+    {
+      "title": "Balanceo de ecuaciones químicas por tanteo",
+      "channel": "Tati La Profe de Química",
+      "url": "https://www.youtube.com/watch?v=S71KeT97ptI"
+    }
+  ],
+  "5": [
+    {
+      "title": "Disoluciones: ejercicios prácticos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jlO0rpczTJM"
+    },
+    {
+      "title": "Estequiometría y cálculos estequiométricos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=AXRN7t8blKs"
+    }
+  ],
+  "6": [
+    {
+      "title": "Constante de equilibrio Kc",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=s4ysyM9jsQU"
+    },
+    {
+      "title": "Producto iónico del agua y concepto de pH",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=rw1HKsRudnM"
+    },
+    {
+      "title": "Teorías sobre los conceptos ácido-base",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=Igb2125_KKI"
+    },
+    {
+      "title": "Equilibrio químico y pH: ejercicio resuelto",
+      "channel": "unicoos",
+      "url": "https://www.youtube.com/watch?v=X0kyjsCIOxM",
+      "note": "Fe de erratas del autor: el H que pierde HCOOH es el del grupo COOH."
+    }
+  ]
+};
+specific["science-chemistry"]={
+  "Tabla periódica": [
+    {
+      "title": "Materia y tabla periódica",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jjDlTBCjaCM",
+      "note": "Recurso antiguo: la tabla periódica reconoce actualmente 118 elementos."
+    }
+  ],
+  "Enlace químico": [
+    {
+      "title": "Tipos de enlaces químicos: iónico, covalente polar y no polar, y metálico",
+      "channel": "Cómo Aprender Fácil",
+      "url": "https://www.youtube.com/watch?v=Whxeruefjsw"
+    }
+  ],
+  "Enlace covalente": [
+    {
+      "title": "Tipos de enlaces químicos: iónico, covalente polar y no polar, y metálico",
+      "channel": "Cómo Aprender Fácil",
+      "url": "https://www.youtube.com/watch?v=Whxeruefjsw"
+    }
+  ],
+  "Enlace iónico": [
+    {
+      "title": "Tipos de enlaces químicos: iónico, covalente polar y no polar, y metálico",
+      "channel": "Cómo Aprender Fácil",
+      "url": "https://www.youtube.com/watch?v=Whxeruefjsw"
+    }
+  ],
+  "Enlace metálico": [
+    {
+      "title": "Tipos de enlaces químicos: iónico, covalente polar y no polar, y metálico",
+      "channel": "Cómo Aprender Fácil",
+      "url": "https://www.youtube.com/watch?v=Whxeruefjsw"
+    }
+  ],
+  "Balanceo": [
+    {
+      "title": "Balanceo de ecuaciones químicas por tanteo",
+      "channel": "Tati La Profe de Química",
+      "url": "https://www.youtube.com/watch?v=S71KeT97ptI"
+    }
+  ],
+  "Conservación de masa": [
+    {
+      "title": "Balanceo de ecuaciones químicas por tanteo",
+      "channel": "Tati La Profe de Química",
+      "url": "https://www.youtube.com/watch?v=S71KeT97ptI"
+    }
+  ],
+  "Molaridad": [
+    {
+      "title": "Disoluciones: ejercicios prácticos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jlO0rpczTJM"
+    }
+  ],
+  "Dilución": [
+    {
+      "title": "Disoluciones: ejercicios prácticos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jlO0rpczTJM"
+    }
+  ],
+  "Porcentaje en masa": [
+    {
+      "title": "Disoluciones: ejercicios prácticos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=jlO0rpczTJM"
+    }
+  ],
+  "Estequiometría": [
+    {
+      "title": "Estequiometría y cálculos estequiométricos",
+      "channel": "Universitat Politècnica de València",
+      "url": "https://www.youtube.com/watch?v=AXRN7t8blKs"
+    }
+  ],
+  "Constante de equilibrio": [
+    {
+      "title": "Constante de equilibrio Kc",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=s4ysyM9jsQU"
+    }
+  ],
+  "pH": [
+    {
+      "title": "Producto iónico del agua y concepto de pH",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=rw1HKsRudnM"
+    }
+  ],
+  "Escala de pH": [
+    {
+      "title": "Producto iónico del agua y concepto de pH",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=rw1HKsRudnM"
+    }
+  ],
+  "Ácidos y bases": [
+    {
+      "title": "Teorías sobre los conceptos ácido-base",
+      "channel": "Recurso recomendado por IES María Bellido",
+      "url": "https://www.youtube.com/watch?v=Igb2125_KKI"
+    }
+  ]
+};
 function resources(course,level,title){const direct=specific[course]?.[title]||[];const broad=levels[course]?.[level]||[];const seen=new Set();return [...direct,...broad].filter(v=>!seen.has(v.url)&&seen.add(v.url));}
 w.PG_TUTORIALS={resources};
 })(window);
