@@ -932,6 +932,194 @@ specific["science-physics"]={
     }
   ]
 };
+levels["spanish-grammar"]={
+  "1": [
+    {
+      "title": "Clases de palabras I",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=XUt9v4LP5Dw"
+    },
+    {
+      "title": "Ejercicios con clases de palabras",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=T1euw6EOulU"
+    }
+  ],
+  "2": [
+    {
+      "title": "Clases de palabras II",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=PD1xMDKb-WI"
+    },
+    {
+      "title": "Determinantes y pronombres",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=7RFnxM2VMus"
+    },
+    {
+      "title": "Pronombres personales",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=x8_Hc7Ke4Cw"
+    }
+  ],
+  "3": [
+    {
+      "title": "Clases de palabras II",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=PD1xMDKb-WI"
+    },
+    {
+      "title": "Ejercicios con clases de palabras",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=T1euw6EOulU"
+    }
+  ],
+  "4": [
+    {
+      "title": "Localizar el sujeto",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=gv7GXyLSd0Q"
+    },
+    {
+      "title": "El predicado",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=_-KgHY6nWho"
+    }
+  ],
+  "5": [
+    {
+      "title": "Oraciones coordinadas",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=NvoOTE70-LA"
+    },
+    {
+      "title": "Subordinadas finales y causales",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=dycMBdnD8IY"
+    }
+  ],
+  "6": [
+    {
+      "title": "Complemento directo",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=ykb9C7kk9dc"
+    },
+    {
+      "title": "Complemento indirecto",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=tDMkiKEcEKw"
+    },
+    {
+      "title": "Complemento circunstancial",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=ULrx655tI4c"
+    },
+    {
+      "title": "Oraciones subordinadas",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=h4cMAS5XHEs"
+    },
+    {
+      "title": "Subordinadas de relativo",
+      "channel": "Marisol Pérez Urbano",
+      "url": "https://www.youtube.com/watch?v=Tal7QzpEmIo"
+    }
+  ]
+};
+levels["english-grammar"]={
+  "1": [
+    {
+      "title": "Singular y plural",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=305s"
+    },
+    {
+      "title": "Artículos definidos e indefinidos",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=671s"
+    }
+  ],
+  "2": [
+    {
+      "title": "Pronombres de sujeto",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=1284s"
+    },
+    {
+      "title": "Verbo to be",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=1500s"
+    },
+    {
+      "title": "Posesivos",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=1980s"
+    },
+    {
+      "title": "There is / there are",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=2849s"
+    }
+  ],
+  "3": [
+    {
+      "title": "Presente continuo",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=6457s"
+    },
+    {
+      "title": "Presente simple: do / does",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=7500s"
+    },
+    {
+      "title": "Verbos modales",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=11836s"
+    }
+  ],
+  "4": [
+    {
+      "title": "Pasado simple",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=17010s"
+    },
+    {
+      "title": "Futuro: will y going to",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=18120s"
+    }
+  ],
+  "5": [
+    {
+      "title": "Tiempos perfectos",
+      "channel": "English with Lucy",
+      "url": "https://www.youtube.com/watch?v=IaslvsYxFVU&t=105s"
+    },
+    {
+      "title": "Tiempos perfectos: contraste",
+      "channel": "English with Lucy",
+      "url": "https://www.youtube.com/watch?v=IaslvsYxFVU&t=660s"
+    },
+    {
+      "title": "Comparativos y superlativos",
+      "channel": "Inglés con el Teacher Bocarando",
+      "url": "https://www.youtube.com/watch?v=DGjRKRvhAnw&t=3519s"
+    }
+  ],
+  "6": [
+    {
+      "title": "Gramática avanzada: condicionales",
+      "channel": "English with Lucy",
+      "url": "https://www.youtube.com/watch?v=BaX7xwa8Vh4&t=445s"
+    },
+    {
+      "title": "Gramática avanzada: tiempos, modales y conectores",
+      "channel": "English with Lucy",
+      "url": "https://www.youtube.com/watch?v=BaX7xwa8Vh4&t=307s"
+    }
+  ]
+};
 function resources(course,level,title){const direct=specific[course]?.[title]||[];const broad=levels[course]?.[level]||[];const seen=new Set();return [...direct,...broad].filter(v=>!seen.has(v.url)&&seen.add(v.url));}
 w.PG_TUTORIALS={resources};
 })(window);
