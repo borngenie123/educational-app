@@ -7,6 +7,18 @@
  const N=(p,a,e)=>Q(p,a,[a+1,a-1,a+3],e);
  function calc(id,l){let a=R(2,9),b=R(2,9),c=R(2,6);
  switch(id){
+ case 'practical-nutrition': {
+  const cases=[
+   ['¿Qué aporta el calcio de la leche?', 'Un mineral', 'Una vitamina', 'Una proteína', 'El calcio es un nutriente mineral que ayuda a formar huesos y dientes.'],
+   ['¿Qué opción conserva más fibra de la manzana?', 'La fruta entera con piel', 'El jugo filtrado', 'El agua de remojo', 'Al filtrar el jugo se retira gran parte de la pulpa y su fibra.'],
+   ['¿Qué vitamina ayuda a absorber el hierro de las habichuelas?', 'Vitamina C', 'Vitamina D', 'Vitamina K', 'Combinar habichuelas con una fuente de vitamina C, como el pimiento, favorece la absorción del hierro vegetal.'],
+   ['¿Qué mineral necesita la hemoglobina para transportar oxígeno?', 'Hierro', 'Calcio', 'Sodio', 'El hierro forma parte de la hemoglobina de los glóbulos rojos.'],
+   ['Dos porciones aportan 80 mg de sodio cada una. ¿Cuántos mg suman?', '160', '80', '40', 'Multiplica los 80 mg por las dos porciones.'],
+   ['¿Qué dato ayuda a explicar que dos personas necesiten distinta cantidad de energía?', 'Su actividad física diaria', 'Su color favorito', 'La forma del plato', 'El movimiento requiere energía. La edad y el crecimiento también influyen.']
+  ];
+  const [prompt,answer,x,y,why]=cases[l-1];
+  return Q(prompt,answer,[x,y],why);
+ }
  case 'math-numbers':if(l===3)return N('Valor absoluto de −'+a,a,'La distancia al cero no es negativa.');if(l===2)return N('Valor de la cifra '+b+' en '+(a*100+b*10+c)+' en la posición de las decenas',b*10,'Está en las decenas.');return null;
  case 'math-arithmetic':if(l===2)return N(''+(a*10+2)+' − '+(b+3),a*10-b-1,'Resta unidades reagrupando.');if(l===3)return N(a+'×('+b+'+'+c+')',a*(b+c),'Distribuye: '+a*b+'+'+a*c);if(l===4)return N('Residuo de '+(a*b+1)+' ÷ '+b,1,'Dividendo = '+b+'×'+a+'+1.');if(l===5)return N(c+' elevado a '+a,c**a,'Multiplica la base por sí misma '+a+' veces.');return null;
  case 'math-fractions':if(l===3)return N(''+a*c+'/'+(a+b)*c+' = ?/'+(a+b)+' al dividir ambos términos entre '+c,a,'Divide ambos términos entre '+c+'.');if(l===4)return N(''+(a+b)+'/20 − '+b+'/20 = ?/20',a,'Resta numeradores.');if(l===5)return N(a+'/10 de '+b*10,a*b,'Multiplica cantidad por fracción.');return null;

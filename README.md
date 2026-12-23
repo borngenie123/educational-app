@@ -1,2 +1,25 @@
-# educational-app
-Version 0.2 - Educational Adventure 
+# Born Genie · Pequeños Genios
+
+La página raíz abre `v05/`. Las carpetas `v02/`, `v03/` y `v04/` conservan versiones anteriores. Para ejecutar la aplicación desde la raíz del repositorio, usa `python -m http.server 8000` y abre http://localhost:8000/.
+
+## Cobertura de v05
+
+El catálogo tiene 70 cursos con seis niveles cada uno. Los 2.027 temas, las 420 evaluaciones integradoras y los 1.891 talleres opcionales se cuentan por separado. La meta declarada es de 60 temas por curso.
+
+| Cursos | Temas por curso |
+| --- | ---: |
+| Matemáticas, Geografía e Historia antigua | 60 |
+| Español, Inglés, Ciencias, demás cursos de Historia, Lógica y Arte | 24 |
+| finance-money | 21 |
+| finance-saving | 20 |
+| Demás cursos de Finanzas, Tecnología y Vida práctica | 18 |
+
+Faltan 2.173 temas para alcanzar la meta. La cobertura mide cantidad, sin certificar la exactitud pedagógica de cada ejercicio.
+
+Una comprobación breve aprobada permite avanzar. El dominio y los 100 puntos requieren aprobar una evaluación completa de diez preguntas distintas. Los talleres opcionales quedan fuera del porcentaje de avance. Los perfiles y su progreso se guardan en el navegador.
+
+## Prueba de regresión
+
+Con Python 3 y Playwright instalados (`python -m pip install playwright`), usa Chromium del sistema o instala el navegador con `python -m playwright install chromium`. Ejecuta `python tests/regression.py`.
+
+La prueba inicia un servidor local temporal y usa un perfil de navegador aislado. Comprueba la navegación, los bancos de preguntas, las pruebas de ubicación, el avance en Nutrición, el resumen familiar, el simulador y la recarga sin conexión.

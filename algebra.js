@@ -681,7 +681,3 @@ lang=>basicLessons[random(0,basicLessons.length-1)].generator(lang));
 window.EDU_ALGEBRA_LESSONS=lessons;
 
 })();
-
-window.EDU_ALGEBRA_LESSONS=lessons;
-
-})();
