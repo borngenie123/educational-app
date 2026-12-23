@@ -4,18 +4,18 @@ La página raíz abre `v05/`. Las carpetas `v02/`, `v03/` y `v04/` conservan ver
 
 ## Cobertura de v05
 
-El catálogo tiene 70 cursos con seis niveles cada uno. Los 2.039 temas, las 420 evaluaciones integradoras y los 1.891 talleres opcionales se cuentan por separado. La meta declarada es de 60 temas por curso.
+El catálogo tiene 70 cursos con seis niveles cada uno. Los 2.063 temas, las 420 evaluaciones integradoras y los 1.891 talleres opcionales se cuentan por separado. La meta declarada es de 60 temas por curso.
 
 | Cursos | Temas por curso |
 | --- | ---: |
 | Matemáticas, Geografía e Historia antigua | 60 |
-| Ciencias Naturales | 36 |
+| Ciencias Naturales | 60 |
 | Español, Inglés, demás cursos de Ciencias e Historia, Lógica y Arte | 24 |
 | finance-money | 21 |
 | finance-saving | 20 |
 | Demás cursos de Finanzas, Tecnología y Vida práctica | 18 |
 
-Faltan 2.161 temas para alcanzar la meta. La cobertura mide cantidad, sin certificar la exactitud pedagógica de cada ejercicio.
+Faltan 2.137 temas para alcanzar la meta. La cobertura mide cantidad, sin certificar la exactitud pedagógica de cada ejercicio. Ciencias Naturales cuenta con diez temas por nivel y diez preguntas de práctica por tema (600 en total), con casos de aplicación, justificación, reconocimiento de conceptos y detección de errores. Los ejemplos y explicaciones se amplían sin cambiar identificadores previos.
 
 Una comprobación breve aprobada permite avanzar. El dominio y los 100 puntos requieren aprobar una evaluación completa de diez preguntas distintas. Los talleres opcionales quedan fuera del porcentaje de avance. Los perfiles y su progreso se guardan en el navegador. Los niveles con evaluación integradora ya dominada permanecen disponibles cuando se agregan nuevos temas; los nuevos temas se muestran como pendientes.
 
