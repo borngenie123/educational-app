@@ -52,7 +52,7 @@ w.PG_buildPractice=function(base){
     ["Integración de conocimientos","Combina conceptos del nivel mediante preguntas de las lecciones estudiadas.",null]
    ];
    // Keep old optional workshop IDs for existing student records, even after thematic expansion.
-   const original=old.filter(l=>!/^pg-new-(?:history-(?:ancient|geography)|science-nature|science-biology|science-anatomy|science-chemistry|science-physics)-[1-6]-[3-8]$/.test(l.id));
+   const original=old.filter(l=>!/^pg-new-(?:history-(?:ancient|geography)|science-nature|science-biology|science-anatomy|science-chemistry|science-physics|spanish-grammar|english-grammar)-[1-6]-[3-8]$/.test(l.id));
    const count=Math.max(0,9-original.length);
    for(let j=0;j<count;j++){
     const [title,objective,fn]=plans[j%plans.length];
